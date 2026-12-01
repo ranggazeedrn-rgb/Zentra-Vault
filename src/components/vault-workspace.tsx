@@ -109,7 +109,7 @@ export function VaultWorkspace({
     setError(null);
     setSubmitting(true);
     try {
-      const created = await createProject({ name: newProjectName.trim() });
+      const created = await createProject({ name: newProjectName.trim(), description: "" });
       setProjects((prev) => [created, ...prev]);
       setSelectedProjectId(created.id);
       setNewProjectName('');
