@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra Vault - Concept B: Z-Ripple -->
+<!-- Idea: the Z of Zentra drawn as one continuous ribbon whose diagonal ripples. -->
+<!-- Canvas 256. Monoline Z, stroke 36, round caps and joins. -->
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra Vault - Z Ripple</title>
+  <!-- Top bar right, S-curved diagonal down-left, bottom bar right. -->
+  <path d="M 56 72 H 200 C 152 116 104 140 56 184 H 200"
+        fill="none" stroke="currentColor" stroke-width="36"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

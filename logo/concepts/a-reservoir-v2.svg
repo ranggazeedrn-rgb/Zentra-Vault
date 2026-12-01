@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra Vault - Concept A: Reservoir - v2 -->
+<!-- Idea: a capsule vessel holding a wave - "flow, held". -->
+<!-- Canvas 256. Vessel rect 32,80 192x96 rx=48, stroke 24 -> visual 20..236 x, 68..188 y -->
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra Vault - Reservoir</title>
+  <rect x="32" y="80" width="192" height="96" rx="48" fill="none" stroke="currentColor" stroke-width="24"/>
+  <!-- Wave: endpoints 64,128 -> 192,128, one S with two half-cycles, stroke 20 -->
+  <path d="M 64 128 C 86 102 108 102 128 128 C 148 154 170 154 192 128"
+        fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>
+</svg>

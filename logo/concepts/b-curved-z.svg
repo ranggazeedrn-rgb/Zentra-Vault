@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra Vault - Concept B: Curved Z Ribbon (modern minimalist - revised) -->
+<!-- Idea: huruf Z Zentra dengan garis melengkung terus-menerus, diperbesar agar berani. -->
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra Vault - Curved Z Ribbon</title>
+  <path d="M 28 40 Q 128 24 228 40 Q 140 92 28 164 Q 96 200 228 164"
+        fill="none" stroke="#4374E0" stroke-width="32"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

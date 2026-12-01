@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra Vault - Stacked Lockup -->
+<!-- Symbol atas, wordmark bawah. viewBox 280x256 (diperlebar untuk mencegah overflow). -->
+<!-- PERINGATAN: <text> untuk presentasi; produksi perlu path outline. -->
+<svg viewBox="0 0 280 256" width="280" height="256" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra Vault - Stacked Lockup</title>
+  <g transform="translate(40, 40)">
+    <path d="M 24 128 C 64 64 104 64 128 96" fill="none" stroke="#4374E0" stroke-width="28" stroke-linecap="round"/>
+    <path d="M 144 160 C 184 192 224 192 232 128" fill="none" stroke="#4374E0" stroke-width="28" stroke-linecap="round"/>
+  </g>
+  <text x="140" y="196" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#4374E0" text-anchor="middle" letter-spacing="0.02em">Zentra Vault</text>
+  <text x="140" y="226" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8F98AA" text-anchor="middle" letter-spacing="0.06em">API Key Manager</text>
+</svg>

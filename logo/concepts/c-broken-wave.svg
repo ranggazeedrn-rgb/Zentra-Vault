@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra Vault - Concept C: Broken Wave Pulse (modern minimalist - revised) -->
+<!-- Idea: satu gelombang dengan jeda sengaja di tengah, dipertebal dan diperbesar. -->
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra Vault - Broken Wave Pulse</title>
+  <path d="M 32 128 C 72 64 112 64 136 96" fill="none" stroke="#4374E0" stroke-width="30" stroke-linecap="round"/>
+  <path d="M 152 160 C 176 184 216 184 240 128" fill="none" stroke="#4374E0" stroke-width="30" stroke-linecap="round"/>
+</svg>

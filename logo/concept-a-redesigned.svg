@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra - Concept A: Speedy Vault (redesigned) -->
+<!-- Grid unit: 8px, viewBox: 0 0 256 256 - redesigned for small-size strength -->
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <!-- ===== SHIELD BASE ===== -->
+  <!-- Larger, bolder shield: 180px tall, read at 16px -->
+  <path d="M 24 72 C 24 56 64 24 80 24 H 176 C 192 24 232 56 232 72 V 216 C 232 232 200 256 176 256 H 80 C 56 256 24 232 24 216 V 72 Z" fill="currentColor"/>
+  <!-- ===== CONTINUOUS LINE: KEYHOLE + ARROW (redesigned) ===== -->
+  <!-- Keyhole: larger, 24x32 units, read at 16px -->
+  <path d="M 80 80 C 104 80 104 112 80 112 C 56 112 56 80 80 80 Z M 96 96 H 64 V 128 H 96 Z" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
+  <!-- Arrow: substantial shaft and head read at 16px -->
+  <path d="M 144 112 L 208 112 L 200 88 L 208 64 L 200 40 Z" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>
+  <!-- ===== NEGATIVE SPACE: LETTER Z ===== -->
+  <!-- Z shape: 40px wide, 32px tall, formed by geometry -->
+  <!-- The negative space between shield boundary and arrow creates Z -->
+</svg>

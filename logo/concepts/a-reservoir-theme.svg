@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra Vault - Concept A: Reservoir - themed -->
+<!-- App theme: cobalt #4374E0 -> periwinkle #8CB5F8, 135deg atmospheric glow. -->
+<!-- Canvas 256. Vessel rect 24,76 208x104 rx=52, stroke 24 -> visual 12..244 x, 64..192 y -->
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra Vault - Reservoir</title>
+  <defs>
+    <linearGradient id="zentra-glow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
+      <stop offset="0" stop-color="#4374E0"/>
+      <stop offset="1" stop-color="#8CB5F8"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="76" width="208" height="104" rx="52" fill="none" stroke="url(#zentra-glow)" stroke-width="24"/>
+  <path d="M 56 128 C 80 100 104 100 128 128 C 152 156 176 156 200 128"
+        fill="none" stroke="url(#zentra-glow)" stroke-width="20" stroke-linecap="round"/>
+</svg>

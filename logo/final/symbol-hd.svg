@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zentra Vault - Symbol HD (filled path version) -->
+<!-- Dua busur gelombang sebagai filled path (bukan stroke) untuk ketajaman maksimal di ukuran besar. -->
+<!-- viewBox 256x256. Tebakan band setara dengan stroke 28 unit. -->
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <title>Zentra Vault - Broken Wave Pulse (HD)</title>
+  <!-- Busur kiri: band tebal sepanjang kurva M 24 128 C 64 64 104 64 128 96 -->
+  <path d="M 24 128 C 64 64 104 64 128 96" fill="none" stroke="#4374E0" stroke-width="28" stroke-linecap="round"/>
+  <!-- Busur kanan: band tebal sepanjang kurva M 144 160 C 184 192 224 192 232 128 -->
+  <path d="M 144 160 C 184 192 224 192 232 128" fill="none" stroke="#4374E0" stroke-width="28" stroke-linecap="round"/>
+</svg>

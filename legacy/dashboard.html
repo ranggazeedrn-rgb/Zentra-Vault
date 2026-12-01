@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dashboard — Zentra Vault</title>
+  <meta name="description" content="Brankas manajemen dan penyimpanan API Key terstruktur dengan estetika Atmospheric Cobalt." />
+  <meta name="theme-color" content="#091229" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/variables.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ================= SCREEN 2: DASHBOARD ================= -->
+    <section id="screenDashboard" class="screen screen-enter" aria-label="Dashboard API Key Vault">
+      <header class="dash-header">
+        <div class="dash-header__top">
+          <button class="icon-btn" id="btnSettings" aria-label="Pengaturan brankas" title="Ekspor / Impor / Keamanan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08A1.7 1.7 0 0 0 10.12 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.88Z" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnLockSession" aria-label="Kunci sesi brankas" title="Kunci sesi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="10" rx="3" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+          </button>
+        </div>
+        <h2 class="dash-header__title">API Key Vault</h2>
+        <p class="dash-header__sub">
+          <span id="statCount">0 Keys Tersimpan</span><span class="dot-sep">•</span>Terstruktur &amp; Aman
+        </p>
+      </header>
+
+      <main class="dash-body">
+        <!-- Segmented environment switcher -->
+        <div class="segmented" id="envSegmented" role="tablist" aria-label="Filter environment">
+          <span class="segmented__indicator" id="segIndicator" aria-hidden="true"></span>
+          <button class="segmented__btn is-active" id="segProd" role="tab" aria-selected="true">Production</button>
+          <button class="segmented__btn" id="segDev" role="tab" aria-selected="false">Development</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search" id="searchWrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari provider, proyek, atau deskripsi…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Cari API key"
+          />
+          <button class="search__clear" id="searchClear" aria-label="Bersihkan pencarian">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Provider filter chips -->
+        <div class="chips" id="chipRow" aria-label="Filter provider"></div>
+
+        <!-- Project filter & sort -->
+        <div class="filter-bar">
+          <select class="filter-select" id="projectFilter" aria-label="Filter proyek">
+            <option value="">Semua Proyek</option>
+          </select>
+          <select class="filter-select" id="sortSelect" aria-label="Urutkan API key">
+            <option value="pinned">Favorit &amp; Terbaru</option>
+            <option value="newest">Terbaru</option>
+            <option value="name">Nama Provider (A–Z)</option>
+            <option value="active">Aktif Dulu</option>
+          </select>
+        </div>
+
+        <!-- Key list -->
+        <div class="vault-card" id="vaultCard" aria-live="polite"></div>
+      </main>
+
+      <!-- Sticky bottom bar -->
+      <div class="sticky-bar" id="stickyBar">
+        <button class="btn btn--cta" id="btnAddKey">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Simpan API Key Baru
+        </button>
+        <p class="sticky-bar__note">
+          Klik baris key untuk menyalin cepat. Klik gembok untuk melihat token asli.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= OVERLAY: ADD / EDIT DRAWER ================= -->
+    <div class="overlay" id="drawerOverlay" hidden></div>
+    <div class="sheet" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="sheet__grabber" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <h3 class="sheet__title" id="drawerTitle">Simpan API Key Baru</h3>
+        <button class="sheet__close" id="drawerClose" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet__body">
+        <form id="keyForm" novalidate>
+          <div class="field">
+            <label class="field__label" id="providerLabel">Provider</label>
+            <div class="provider-chips" id="providerChips" role="listbox" aria-labelledby="providerLabel"></div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="fApiKey">API Key</label>
+            <textarea
+              class="field__textarea"
+              id="fApiKey"
+              rows="2"
+              placeholder="Tempel API key di sini… (contoh: sk-or-v1-…)"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+            <div class="detect-hint" id="detectHint" role="status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" />
+              </svg>
+              <span>Provider terdeteksi: <strong id="detectHintName">—</strong></span>
+            </div>
+            <div class="dup-hint" id="dupHint" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 9v4" /><circle cx="12" cy="17" r="0.6" fill="currentColor" /><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+              </svg>
+              <span id="dupHintText">API key ini sudah tersimpan di brankas.</span>
+            </div>
+          </div>
+
+          <div class="field__row">
+            <div class="field">
+              <label class="field__label" for="fLabel">Label</label>
+              <input class="field__input" id="fLabel" type="text" placeholder="UKK 2026 Main Backend" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="fProject">Proyek</label>
+              <input class="field__input" id="fProject" type="text" placeholder="UKK-2026-ENHANCE" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" id="envLabel">Environment</label>
+            <div class="segmented segmented--sm" id="envFormSegmented" role="tablist" aria-labelledby="envLabel">
+              <span class="segmented__indicator" id="envFormIndicator" aria-hidden="true"></span>
+              <button type="button" class="segmented__btn is-active" id="envFormProd" role="tab" aria-selected="true">Production</button>
+              <button type="button" class="segmented__btn" id="envFormDev" role="tab" aria-selected="false">Development</button>
+            </div>
+          </div>
+
+          <div class="field__row">
+            <div class="field">
+              <label class="field__label" for="fDescription">Deskripsi Kegunaan</label>
+              <input class="field__input" id="fDescription" type="text" placeholder="Model LLM routing &amp; chat completion utama" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="fExpiresAt">Kedaluwarsa / Rotasi (Opsional)</label>
+              <input class="field__input" id="fExpiresAt" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" id="statusLabel">Status Key</label>
+            <div class="segmented segmented--sm" id="statusSegmented" role="tablist" aria-labelledby="statusLabel">
+              <span class="segmented__indicator" id="statusIndicator" aria-hidden="true"></span>
+              <button type="button" class="segmented__btn is-active" id="statusActive" role="tab" aria-selected="true">Aktif</button>
+              <button type="button" class="segmented__btn" id="statusInactive" role="tab" aria-selected="false">Nonaktif</button>
+            </div>
+          </div>
+
+          <div class="sheet__actions">
+            <button type="button" class="btn btn--danger hidden" id="btnDeleteKey">Hapus</button>
+            <button type="submit" class="btn btn--cta" id="btnSaveKey">Simpan Key</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= OVERLAY: VAULT MENU SHEET ================= -->
+    <div class="overlay" id="menuOverlay" hidden></div>
+    <div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
+      <div class="sheet__grabber" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <h3 class="sheet__title" id="menuTitle">Pengaturan Brankas</h3>
+        <button class="sheet__close" id="menuClose" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet__body">
+        <div class="menu-list">
+          <button class="menu-item" id="miExportEnv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 9h8M8 13h6M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label">Salin sebagai .env</span>
+              <span class="menu-item__hint">Salin key aktif environment ini dalam format .env</span>
+            </span>
+          </button>
+
+          <button class="menu-item" id="miExport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label">Ekspor JSON</span>
+              <span class="menu-item__hint">Cadangkan seluruh brankas ke file .json</span>
+            </span>
+          </button>
+
+          <button class="menu-item" id="miExportEnc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="10" rx="3" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label">Ekspor Terenkripsi</span>
+              <span class="menu-item__hint">AES-256-GCM, dilindungi Master Passcode</span>
+            </span>
+          </button>
+
+          <button class="menu-item" id="miImport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3" /><path d="m7 8 5-5 5 5" /><path d="M5 21h14" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label">Impor JSON</span>
+              <span class="menu-item__hint">Pulihkan cadangan biasa atau terenkripsi</span>
+            </span>
+          </button>
+
+          <button class="menu-item" id="miPasscode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" /><path d="m9 12 2 2 4-4.5" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label" id="miPasscodeLabel">Aktifkan Master Passcode</span>
+              <span class="menu-item__hint" id="miPasscodeHint">Enkripsi brankas dengan PIN di perangkat ini</span>
+            </span>
+          </button>
+
+          <button class="menu-item hidden" id="miChangePasscode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label">Ubah Master Passcode</span>
+              <span class="menu-item__hint">Ganti PIN dan enkripsi ulang brankas</span>
+            </span>
+          </button>
+
+          <button class="menu-item" id="miAutoLock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label" id="miAutoLockLabel">Auto-Lock Inaktif: 5 Menit</span>
+              <span class="menu-item__hint">Kunci sesi otomatis saat tidak ada aktivitas</span>
+            </span>
+          </button>
+
+          <button class="menu-item" id="miAutoClearClip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label" id="miAutoClearLabel">Auto-Clear Clipboard: Aktif</span>
+              <span class="menu-item__hint">Bersihkan clipboard 30 detik setelah menyalin key</span>
+            </span>
+          </button>
+
+          <button class="menu-item menu-item--danger" id="miReset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /><path d="M10 11v6M14 11v6" />
+            </svg>
+            <span class="menu-item__text">
+              <span class="menu-item__label">Reset Brankas</span>
+              <span class="menu-item__hint">Hapus seluruh data &amp; kembali ke contoh awal</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="menu-note">
+          <strong>Privasi:</strong> seluruh key disimpan lokal di browser perangkat ini
+          (<span id="storageModeLabel">mode terbuka</span>). Tidak ada data yang dikirim ke server mana pun.
+          Ekspor JSON secara berkala sebagai cadangan.
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= OVERLAY: PIN MODAL ================= -->
+    <div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden>
+      <div class="modal__backdrop" data-close-pin></div>
+      <div class="modal__card">
+        <div class="modal__icon" id="pinIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="3" />
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+          </svg>
+        </div>
+        <h3 class="modal__title" id="pinTitle">Master Passcode</h3>
+        <p class="modal__desc" id="pinDesc">Masukkan passcode untuk membuka brankas terenkripsi.</p>
+        <input
+          class="modal__input"
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          placeholder="••••••"
+          autocomplete="off"
+          aria-label="Passcode"
+        />
+        <p class="modal__error" id="pinError">Passcode salah atau format tidak valid.</p>
+        <div class="modal__actions">
+          <button class="btn btn--subtle" id="pinCancel">Batal</button>
+          <button class="btn btn--cta" id="pinOk">Konfirmasi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= OVERLAY: CONFIRM MODAL ================= -->
+    <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+      <div class="modal__backdrop" data-close-confirm></div>
+      <div class="modal__card">
+        <div class="modal__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 8v5" /><circle cx="12" cy="16.6" r="0.5" fill="currentColor" /><circle cx="12" cy="12" r="9.2" />
+          </svg>
+        </div>
+        <h3 class="modal__title" id="confirmTitle">Yakin?</h3>
+        <p class="modal__desc" id="confirmDesc">Tindakan ini tidak dapat dibatalkan.</p>
+        <div class="modal__actions">
+          <button class="btn btn--subtle" id="confirmCancel">Batal</button>
+          <button class="btn btn--danger" id="confirmOk">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      </svg>
+      <span id="toastMsg">Berhasil</span>
+    </div>
+
+    <input type="file" id="importFile" accept=".json,application/json" hidden />
+  </div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>
