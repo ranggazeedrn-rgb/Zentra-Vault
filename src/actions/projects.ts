@@ -13,7 +13,7 @@ const createProjectSchema = z.object({
     .trim()
     .min(2, 'Nama project minimal 2 karakter.')
     .max(60, 'Nama project maksimal 60 karakter.'),
-  description: z.string().trim().max(240).optional().default(''),
+  description: z.string().trim().max(240).optional(),
 });
 
 const deleteProjectSchema = z.object({
@@ -69,7 +69,7 @@ export async function createProject(input: z.infer<typeof createProjectSchema>) 
         userId: session.user.id,
         name: parsed.name,
         slug: toSlug(parsed.name),
-        description: parsed.description,
+        description: parsed.description ?? '',
       })
       .returning();
 
