@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('http://localhost:3000'),
   icons: {
     icon: [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '48x48' },
-      { rel: 'icon', type: 'image/png', href: '/favicon-16x16.png', sizes: '16x16' },
-      { rel: 'icon', type: 'image/png', href: '/favicon-32x32.png', sizes: '32x32' },
-      { rel: 'icon', type: 'image/png', href: '/favicon-48x48.png', sizes: '48x48' },
-      { rel: 'icon', type: 'image/svg+xml', href: '/logo/symbol.svg' },
+      { rel: 'icon', type: 'image/x-icon', url: '/favicon.ico', sizes: '48x48' },
+      { rel: 'icon', type: 'image/png', url: '/favicon-16x16.png', sizes: '16x16' },
+      { rel: 'icon', type: 'image/png', url: '/favicon-32x32.png', sizes: '32x32' },
+      { rel: 'icon', type: 'image/png', url: '/favicon-48x48.png', sizes: '48x48' },
+      { rel: 'icon', type: 'image/svg+xml', url: '/logo/symbol.svg' },
     ],
-    apple: [{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }],
+    apple: [{ rel: 'apple-touch-icon', url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
   openGraph: {
     siteName: 'Zentra Vault',
