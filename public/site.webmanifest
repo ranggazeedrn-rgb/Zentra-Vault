@@ -1,6 +1,13 @@
 {
+  "id": "/dashboard",
   "name": "Zentra Vault",
-  "short_name": "Zentra Vault",
+  "short_name": "Zentra",
+  "description": "Brankas API Key & Secrets terenkripsi Envelope AES-256-GCM",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "/icon-192x192.png",
@@ -11,32 +18,6 @@
       "src": "/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
-    },
-    {
-      "src": "/maskable-icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/favicon-16x16.png",
-      "sizes": "16x16",
-      "type": "image/png"
-    },
-    {
-      "src": "/favicon-32x32.png",
-      "sizes": "32x32",
-      "type": "image/png"
-    },
-    {
-      "src": "/favicon-48x48.png",
-      "sizes": "48x48",
-      "type": "image/png"
     }
-  ],
-  "theme_color": "#05070B",
-  "background_color": "#05070B",
-  "display": "standalone",
-  "start_url": "/",
-  "orientation": "portrait"
+  ]
 }

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Zentra Secrets — API Key & Secrets Manager',
   description:
     'Manajemen API Key & Secrets dengan Envelope Encryption AES-256-GCM, Drizzle ORM, dan Better-Auth 2FA.',
-  metadataBase: new URL('http://localhost:3000'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://zentra-vault.vercel.app'),
   icons: {
     icon: [
       { rel: 'icon', type: 'image/x-icon', url: '/favicon.ico', sizes: '48x48' },
@@ -40,6 +40,11 @@ export default function RootLayout({
     <html lang="id" className="dark">
       <body className="min-h-screen bg-[#05070B] text-white antialiased">
         {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js')); }`,
+          }}
+        />
       </body>
     </html>
   );
