@@ -1,0 +1,16 @@
+{
+  "name": "Zentra Vault",
+  "short_name": "Zentra",
+  "description": "Brankas API Key & Secrets terenkripsi AES-256-GCM",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

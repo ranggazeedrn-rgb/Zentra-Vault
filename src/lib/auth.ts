@@ -5,8 +5,18 @@ import { nextCookies } from 'better-auth/next-js';
 import { db } from '@/db';
 import * as schema from '@/db/schema';
 
+const trustedOrigins = [
+  'http://localhost:3000',
+  'https://zentra-vault-cfwl.vercel.app',
+  'https://*.vercel.app',
+  ...(process.env.BETTER_AUTH_URL ? [process.env.BETTER_AUTH_URL] : []),
+  ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+];
+
 export const auth = betterAuth({
   appName: 'Zentra Secrets',
+  baseURL: process.env.BETTER_AUTH_URL,
+  trustedOrigins,
   database: drizzleAdapter(db, {
     provider: 'pg',
     schema: {

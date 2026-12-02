@@ -1,15 +1,12 @@
-import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import { getServerSession } from '@/lib/session';
 
 export default async function HomePage() {
   const session = await getServerSession();
-  if (session?.user) {
-    redirect('/dashboard');
-  }
-  return <LandingPage />;
+  return <LandingPage isLoggedIn={Boolean(session?.user)} />;
 }
 
-function LandingPage() {
+function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
   return (
     <main className="min-h-screen flex flex-col bg-[#05070B] text-white">
       <header className="border-b border-white/10 bg-[#05070B]/80 backdrop-blur sticky top-0 z-20">
@@ -25,18 +22,29 @@ function LandingPage() {
             <span className="font-semibold tracking-tight">Zentra Vault</span>
           </div>
           <div className="flex gap-2">
-            <a
-              href="/login"
-              className="px-3 py-1.5 rounded-xl border border-white/15 text-xs text-slate-300 hover:bg-white/5 transition"
-            >
-              Masuk
-            </a>
-            <a
-              href="/login"
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#1B56F0] via-[#4C87FF] to-[#7EB2FF] text-xs text-white shadow shadow-blue-500/20 transition hover:opacity-95"
-            >
-              Daftar
-            </a>
+            {isLoggedIn ? (
+              <Link
+                href="/dashboard"
+                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#1B56F0] via-[#4C87FF] to-[#7EB2FF] text-xs text-white shadow shadow-blue-500/20 transition hover:opacity-95"
+              >
+                Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="px-3 py-1.5 rounded-xl border border-white/15 text-xs text-slate-300 hover:bg-white/5 transition"
+                >
+                  Masuk
+                </Link>
+                <Link
+                  href="/login"
+                  className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#1B56F0] via-[#4C87FF] to-[#7EB2FF] text-xs text-white shadow shadow-blue-500/20 transition hover:opacity-95"
+                >
+                  Daftar
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -57,26 +65,39 @@ function LandingPage() {
           AES-256-GCM, 2FA TOTP, dan audit log setiap akses sensitif.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a
-            href="/login"
-            className="flex-1 sm:flex-none w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#1B56F0] via-[#4C87FF] to-[#7EB2FF] text-sm font-semibold text-white shadow-[0_6px_20px_rgba(46,101,216,0.35)] hover:opacity-95 transition"
-          >
-            Masuk ke Vault
-          </a>
-          <a
-            href="/login"
-            className="flex-1 sm:flex-none w-full sm:w-auto px-6 py-3 rounded-2xl border border-white/15 bg-[#0D1017]/80 text-sm font-semibold text-slate-200 hover:bg-white/5 transition"
-          >
-            Daftar Akun Baru
-          </a>
+          {isLoggedIn ? (
+            <Link
+              href="/dashboard"
+              className="flex-1 sm:flex-none w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#1B56F0] via-[#4C87FF] to-[#7EB2FF] text-sm font-semibold text-white shadow-[0_6px_20px_rgba(46,101,216,0.35)] hover:opacity-95 transition"
+            >
+              Buka Dashboard Vault
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="flex-1 sm:flex-none w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#1B56F0] via-[#4C87FF] to-[#7EB2FF] text-sm font-semibold text-white shadow-[0_6px_20px_rgba(46,101,216,0.35)] hover:opacity-95 transition"
+              >
+                Masuk ke Vault
+              </Link>
+              <Link
+                href="/login"
+                className="flex-1 sm:flex-none w-full sm:w-auto px-6 py-3 rounded-2xl border border-white/15 bg-[#0D1017]/80 text-sm font-semibold text-slate-200 hover:bg-white/5 transition"
+              >
+                Daftar Akun Baru
+              </Link>
+            </>
+          )}
         </div>
-        <p className="mt-6 text-xs text-slate-500">
-          Sudah punya akun?{' '}
-          <a href="/login" className="text-[#8CB5F8] hover:underline">
-            Masuk di sini
-          </a>
-          .
-        </p>
+        {!isLoggedIn && (
+          <p className="mt-6 text-xs text-slate-500">
+            Sudah punya akun?{' '}
+            <Link href="/login" className="text-[#8CB5F8] hover:underline">
+              Masuk di sini
+            </Link>
+            .
+          </p>
+        )}
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-16 border-t border-white/6">
