@@ -100,6 +100,12 @@ export default function SecretDetailView({ projectId, secret, initialLogs }: Sec
   const [visible, setVisible] = useState(false);
   const [logs, setLogs] = useState(initialLogs);
   const [logsLoading, setLogsLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState<'detail' | 'access' | 'references'>('detail');
+
+  // Filter logs by active tab
+  const filteredLogs = activeTab === 'access' ? logs.filter(
+    (log) => log.secretId === secret.id && log.projectId === projectId
+  ) : [];
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 50);

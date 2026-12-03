@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { VaultBackdrop } from '@/components/vault-backdrop';
+import AppShell from '@/components/app-shell';
 import CommandPalette from '@/components/command-palette';
 import './globals.css';
 
@@ -11,10 +12,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { rel: 'icon', type: 'image/x-icon', url: '/favicon.ico', sizes: '48x48' },
-      { rel: 'icon', type: 'image/png', url: '/favicon-16x16.png', sizes: '16x16' },
-      { rel: 'icon', type: 'image/png', url: '/favicon-32x32.png', sizes: '32x32' },
-      { rel: 'icon', type: 'image/png', url: '/favicon-48x48.png', sizes: '48x48' },
-      { rel: 'icon', type: 'image/svg+xml', url: '/logo/symbol.svg' },
+      { rel: 'image/svg+xml', url: '/logo/symbol.svg' },
     ],
     apple: [{ rel: 'apple-touch-icon', url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
@@ -51,8 +49,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen text-white antialiased">
-        <VaultBackdrop />
-        <div className="relative z-10">{children}</div>
+        <AppShell>
+          {children}
+        </AppShell>
         <CommandPalette />
         <script
           dangerouslySetInnerHTML={{

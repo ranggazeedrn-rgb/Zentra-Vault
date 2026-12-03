@@ -186,68 +186,9 @@ export function VaultWorkspace({
 
   return (
     <div className="min-h-screen text-white">
-      <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
-        <nav className="nav-pill flex h-12 w-full max-w-6xl items-center justify-between gap-3 rounded-full pl-4 pr-1.5">
-          <Link href="/" className="flex items-center gap-2.5">
-            <img
-              src="/logo/symbol.svg"
-              alt=""
-              width="24"
-              height="24"
-              className="flex-shrink-0"
-            />
-            <span className="text-sm font-semibold tracking-tight">Zentra Vault</span>
-          </Link>
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setTab('secrets')}
-              className={`tab ${tab === 'secrets' ? 'is-active' : ''}`}
-            >
-              Secrets
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab('audit');
-                setError(null);
-                getAuditLogs(50)
-                  .then(setLogs)
-                  .catch((err) =>
-                    setError(formatErrorMessage(err, 'Gagal memuat audit logs.'))
-                  );
-              }}
-              className={`tab ${tab === 'audit' ? 'is-active' : ''}`}
-            >
-              Audit
-            </button>
-            <button
-              type="button"
-              onClick={() => setShow2faModal((value) => !value)}
-              className="ml-1 hidden items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/5 sm:inline-flex"
-            >
-              <Smartphone className="h-3.5 w-3.5" aria-hidden />
-              {twoFactorEnabled ? '2FA on' : '2FA off'}
-            </button>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="icon-btn"
-              aria-label="Sign out"
-              title="Sign out"
-            >
-              <LogOut className="h-4 w-4" aria-hidden />
-            </button>
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[11px] font-semibold text-slate-200"
-              title={userEmail}
-            >
-              {userEmail.slice(0, 1).toUpperCase()}
-            </span>
-          </div>
-        </nav>
-      </header>
+      {/* GlobalNavbar sudah dimasukkan oleh AppShell di layout.tsx, 
+          jadi header navigasi dihapus dari sini untuk menghindari header ganda */}
+      {/* Tombol sign out tetap ada di dalam navbar global */}
 
       <main className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

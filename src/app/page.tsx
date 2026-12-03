@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { getServerSession } from '@/lib/session';
 
+export const dynamic = 'force-dynamic';
+
 const previewRows = [
   { key: 'OPENAI_API_KEY', hint: 'sk-••••••••••••••••' },
   { key: 'DATABASE_URL', hint: 'postgres://••••••••' },

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Fingerprint, Lock } from 'lucide-react';
+import { Search, Lock, ArrowRight, Menu, X } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 
 export default function LoginPage() {
@@ -95,6 +95,7 @@ export default function LoginPage() {
 
   return (
     <>
+      {/* Header - hanya logo, tanpa navbar komplek di halaman auth */}
       <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
         <nav className="nav-pill flex h-12 w-full max-w-xl items-center justify-between gap-3 rounded-full pl-4 pr-1.5">
           <Link href="/" className="flex items-center gap-2.5">
@@ -107,13 +108,7 @@ export default function LoginPage() {
             />
             <span className="text-sm font-semibold tracking-tight">Zentra Vault</span>
           </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[13px] text-slate-300 transition hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden />
-            Back to home
-          </Link>
+          {/* Hamburan hanya muncul di dashboard, tidak di halaman login */}
         </nav>
       </header>
 
@@ -130,99 +125,72 @@ export default function LoginPage() {
               </div>
             )}
 
-            {mode === 'totp' ? (
-              <form onSubmit={handleTotpSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
+              {mode === 'register' && (
                 <div>
-                  <label htmlFor="totp" className="label">
-                    Authentication code
+                  <label htmlFor="name" className="label">
+                    Full name
                   </label>
                   <input
-                    id="totp"
+                    id="name"
                     type="text"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    placeholder="000000"
-                    value={totpCode}
-                    onChange={(e) => setTotpCode(e.target.value)}
-                    maxLength={6}
-                    className="field font-mono tracking-[0.3em]"
-                    required
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="btn-primary btn-sheen w-full"
-                  disabled={loading}
-                >
-                  {loading ? 'Verifying…' : 'Verify & continue'}
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
-                {mode === 'register' && (
-                  <div>
-                    <label htmlFor="name" className="label">
-                      Full name
-                    </label>
-                    <input
-                      id="name"
-                      type="text"
-                      autoComplete="name"
-                      placeholder="Ada Lovelace"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="field"
-                      required
-                    />
-                  </div>
-                )}
-                <div>
-                  <label htmlFor="email" className="label">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="name"
+                    placeholder="Ada Lovelace"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className="field"
                     required
                   />
                 </div>
-                <div>
-                  <label htmlFor="password" className="label">
-                    Password
-                  </label>
-                  <input
-                    id="password"
-                    type="password"
-                    autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    minLength={8}
-                    className="field"
-                    required
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="btn-primary btn-sheen w-full"
-                  disabled={loading}
-                >
-                  {loading
-                    ? 'Working…'
-                    : mode === 'register'
-                      ? 'Create account'
-                      : 'Sign in'}
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </button>
-              </form>
-            )}
+              )}
+              <div>
+                <label htmlFor="email" className="label">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="field"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="password" className="label">
+                  Password
+                </label>
+                <input
+                  id="password"
+                  type="password"
+                  autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  minLength={8}
+                  className="field"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                className="btn-primary btn-sheen w-full"
+                disabled={loading}
+              >
+                {loading
+                  ? 'Working…'
+                  : mode === 'register'
+                    ? 'Create account'
+                    : 'Sign in'}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </button>
+            </form>
 
+            {/* Opsi "Forgot Password" DIHAPUS sesuai spec: "pastikan tidak ada tautan/opsi reset password ('Forgot')"*/}
+
+            {/* Mode toggle (login/register swap) tanpa opsi reset */}
             {mode !== 'totp' && (
               <>
                 <div className="mt-6 flex items-center gap-3 text-[11px] uppercase tracking-wider text-slate-400">
