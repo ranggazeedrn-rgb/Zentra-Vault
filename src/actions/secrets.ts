@@ -54,6 +54,10 @@ export interface SecretListItem {
   updatedAt: Date;
 }
 
+export interface SecretDetail extends SecretListItem {
+  createdBy: string;
+}
+
 async function assertProjectOwnership(projectId: string, userId: string) {
   const [project] = await db
     .select({ id: projects.id, name: projects.name })
@@ -123,6 +127,27 @@ export async function getSecrets(projectId: string, environment: Environment): P
       )
     )
     .orderBy(asc(secrets.keyName));
+}
+
+/**
+ * Gets a single secret's metadata (without the encrypted value).
+ */
+export async function getSecret(secretId: string): Promise<SecretDetail | null> {
+  const session = await requireSession();
+  const parsed = parseOrThrow(z.string().uuid('Secret ID tidak valid.'), secretId);
+
+  const secret = await assertSecretOwnership(parsed, session.user.id);
+
+  return {
+    id: secret.id,
+    projectId: secret.projectId,
+    environment: secret.environment,
+    keyName: secret.keyName,
+    description: secret.description,
+    createdAt: secret.createdAt,
+    updatedAt: secret.updatedAt,
+    createdBy: secret.createdBy,
+  };
 }
 
 export async function createSecret(input: z.infer<typeof createSecretSchema>) {
@@ -357,4 +382,432 @@ export async function exportEnv(input: z.infer<typeof exportEnvSchema>): Promise
     content: lines.join('\n') + '\n',
     count: rows.length,
   };
+}
+
+const importSecretSchema = z.object({
+  projectId: z.string().uuid('Project ID tidak valid.'),
+  environment: environmentSchema,
+  secrets: z.array(
+    z.object({
+      keyName: keyNameSchema,
+      value: z.string().trim().min(1, 'Nilai secret tidak boleh kosong.').max(8192),
+      description: z.string().trim().max(240).optional().default(''),
+    })
+  ).min(1, 'Minimal 1 secret untuk diimpor.'),
+  skipExisting: z.boolean().optional().default(false),
+});
+
+export interface ImportResult {
+  imported: number;
+  skipped: number;
+  failed: Array<{ keyName: string; error: string }>;
+}
+
+export async function importSecrets(input: z.infer<typeof importSecretSchema>): Promise<ImportResult> {
+  const session = await requireSession();
+  const parsed = parseOrThrow(importSecretSchema, input);
+
+  await assertProjectOwnership(parsed.projectId, session.user.id);
+
+  const results: ImportResult = {
+    imported: 0,
+    skipped: 0,
+    failed: [],
+  };
+
+  for (const secret of parsed.secrets) {
+    try {
+      // Check if secret already exists
+      const existing = await db
+        .select({ id: secrets.id })
+        .from(secrets)
+        .where(
+          and(
+            eq(secrets.projectId, parsed.projectId),
+            eq(secrets.environment, parsed.environment),
+            eq(secrets.keyName, secret.keyName)
+          )
+        )
+        .limit(1);
+
+      if (existing.length > 0) {
+        if (parsed.skipExisting) {
+          results.skipped++;
+          continue;
+        }
+        // Update existing
+        const encrypted = encryptSecret(secret.value);
+        await db
+          .update(secrets)
+          .set({
+            encryptedValue: encrypted.encryptedValue,
+            iv: encrypted.iv,
+            authTag: encrypted.authTag,
+            wrappedDek: encrypted.wrappedDek,
+            dekIv: encrypted.dekIv,
+            dekAuthTag: encrypted.dekAuthTag,
+            description: secret.description,
+            updatedAt: new Date(),
+          })
+          .where(eq(secrets.id, existing[0].id));
+
+        await db.insert(auditLogs).values({
+          userId: session.user.id,
+          projectId: parsed.projectId,
+          secretId: existing[0].id,
+          secretKeyName: secret.keyName,
+          environment: parsed.environment,
+          action: 'UPDATE_SECRET',
+          metadata: JSON.stringify({ imported: true }),
+        });
+
+        results.imported++;
+      } else {
+        // Create new
+        const encrypted = encryptSecret(secret.value);
+        const [created] = await db
+          .insert(secrets)
+          .values({
+            projectId: parsed.projectId,
+            environment: parsed.environment,
+            keyName: secret.keyName,
+            encryptedValue: encrypted.encryptedValue,
+            iv: encrypted.iv,
+            authTag: encrypted.authTag,
+            wrappedDek: encrypted.wrappedDek,
+            dekIv: encrypted.dekIv,
+            dekAuthTag: encrypted.dekAuthTag,
+            description: secret.description,
+            createdBy: session.user.id,
+          })
+          .returning({ id: secrets.id });
+
+        await db.insert(auditLogs).values({
+          userId: session.user.id,
+          projectId: parsed.projectId,
+          secretId: created.id,
+          secretKeyName: secret.keyName,
+          environment: parsed.environment,
+          action: 'CREATE_SECRET',
+          metadata: JSON.stringify({ imported: true }),
+        });
+
+        results.imported++;
+      }
+    } catch (err) {
+      results.failed.push({
+        keyName: secret.keyName,
+        error: err instanceof Error ? err.message : 'Unknown error',
+      });
+    }
+  }
+
+  revalidatePath('/dashboard');
+  return results;
+}
+
+export interface CompareResult {
+  keyName: string;
+  sourceValue: string | null;
+  targetValue: string | null;
+  state: 'source-only' | 'target-only' | 'differs' | 'synced';
+}
+
+export async function compareEnvironments(
+  projectId: string,
+  sourceEnv: Environment,
+  targetEnv: Environment
+): Promise<CompareResult[]> {
+  const session = await requireSession();
+  await assertProjectOwnership(projectId, session.user.id);
+
+  const [sourceSecrets, targetSecrets] = await Promise.all([
+    db
+      .select({
+        id: secrets.id,
+        keyName: secrets.keyName,
+        encryptedValue: secrets.encryptedValue,
+        iv: secrets.iv,
+        authTag: secrets.authTag,
+        wrappedDek: secrets.wrappedDek,
+        dekIv: secrets.dekIv,
+        dekAuthTag: secrets.dekAuthTag,
+      })
+      .from(secrets)
+      .where(and(eq(secrets.projectId, projectId), eq(secrets.environment, sourceEnv)))
+      .orderBy(asc(secrets.keyName)),
+    db
+      .select({
+        id: secrets.id,
+        keyName: secrets.keyName,
+        encryptedValue: secrets.encryptedValue,
+        iv: secrets.iv,
+        authTag: secrets.authTag,
+        wrappedDek: secrets.wrappedDek,
+        dekIv: secrets.dekIv,
+        dekAuthTag: secrets.dekAuthTag,
+      })
+      .from(secrets)
+      .where(and(eq(secrets.projectId, projectId), eq(secrets.environment, targetEnv)))
+      .orderBy(asc(secrets.keyName)),
+  ]);
+
+  const sourceMap = new Map(sourceSecrets.map((s) => [s.keyName, s]));
+  const targetMap = new Map(targetSecrets.map((s) => [s.keyName, s]));
+
+  const allKeys = new Set([...sourceMap.keys(), ...targetMap.keys()]);
+  const results: CompareResult[] = [];
+
+  for (const keyName of allKeys) {
+    const source = sourceMap.get(keyName);
+    const target = targetMap.get(keyName);
+
+    if (source && !target) {
+      const value = decryptSecret({
+        encryptedValue: source.encryptedValue,
+        iv: source.iv,
+        authTag: source.authTag,
+        wrappedDek: source.wrappedDek,
+        dekIv: source.dekIv,
+        dekAuthTag: source.dekAuthTag,
+      });
+      results.push({ keyName, sourceValue: value, targetValue: null, state: 'source-only' });
+    } else if (!source && target) {
+      const value = decryptSecret({
+        encryptedValue: target.encryptedValue,
+        iv: target.iv,
+        authTag: target.authTag,
+        wrappedDek: target.wrappedDek,
+        dekIv: target.dekIv,
+        dekAuthTag: target.dekAuthTag,
+      });
+      results.push({ keyName, sourceValue: null, targetValue: value, state: 'target-only' });
+    } else if (source && target) {
+      const sourceValue = decryptSecret({
+        encryptedValue: source.encryptedValue,
+        iv: source.iv,
+        authTag: source.authTag,
+        wrappedDek: source.wrappedDek,
+        dekIv: source.dekIv,
+        dekAuthTag: source.dekAuthTag,
+      });
+      const targetValue = decryptSecret({
+        encryptedValue: target.encryptedValue,
+        iv: target.iv,
+        authTag: target.authTag,
+        wrappedDek: target.wrappedDek,
+        dekIv: target.dekIv,
+        dekAuthTag: target.dekAuthTag,
+      });
+      if (sourceValue === targetValue) {
+        results.push({ keyName, sourceValue, targetValue, state: 'synced' });
+      } else {
+        results.push({ keyName, sourceValue, targetValue, state: 'differs' });
+      }
+    }
+  }
+
+  return results;
+}
+
+export async function copySecretToEnvironment(
+  projectId: string,
+  keyName: string,
+  sourceEnv: Environment,
+  targetEnv: Environment
+): Promise<{ success: boolean; error?: string }> {
+  const session = await requireSession();
+  await assertProjectOwnership(projectId, session.user.id);
+
+  const [source] = await db
+    .select()
+    .from(secrets)
+    .where(and(eq(secrets.projectId, projectId), eq(secrets.environment, sourceEnv), eq(secrets.keyName, keyName)))
+    .limit(1);
+
+  if (!source) {
+    return { success: false, error: 'Source secret not found' };
+  }
+
+  // Check if target exists
+  const [existing] = await db
+    .select({ id: secrets.id })
+    .from(secrets)
+    .where(and(eq(secrets.projectId, projectId), eq(secrets.environment, targetEnv), eq(secrets.keyName, keyName)))
+    .limit(1);
+
+  if (existing) {
+    // Update existing
+    await db
+      .update(secrets)
+      .set({
+        encryptedValue: source.encryptedValue,
+        iv: source.iv,
+        authTag: source.authTag,
+        wrappedDek: source.wrappedDek,
+        dekIv: source.dekIv,
+        dekAuthTag: source.dekAuthTag,
+        description: source.description,
+        updatedAt: new Date(),
+      })
+      .where(eq(secrets.id, existing.id));
+
+    await db.insert(auditLogs).values({
+      userId: session.user.id,
+      projectId,
+      secretId: existing.id,
+      secretKeyName: keyName,
+      environment: targetEnv,
+      action: 'UPDATE_SECRET',
+      metadata: JSON.stringify({ copiedFrom: sourceEnv, copiedTo: targetEnv }),
+    });
+  } else {
+    // Create new
+    const [created] = await db
+      .insert(secrets)
+      .values({
+        projectId,
+        environment: targetEnv,
+        keyName,
+        encryptedValue: source.encryptedValue,
+        iv: source.iv,
+        authTag: source.authTag,
+        wrappedDek: source.wrappedDek,
+        dekIv: source.dekIv,
+        dekAuthTag: source.dekAuthTag,
+        description: source.description,
+        createdBy: session.user.id,
+      })
+      .returning({ id: secrets.id });
+
+    await db.insert(auditLogs).values({
+      userId: session.user.id,
+      projectId,
+      secretId: created.id,
+      secretKeyName: keyName,
+      environment: targetEnv,
+      action: 'CREATE_SECRET',
+      metadata: JSON.stringify({ copiedFrom: sourceEnv, copiedTo: targetEnv }),
+    });
+  }
+
+  revalidatePath('/dashboard');
+  return { success: true };
+}
+
+const cloneEnvironmentSchema = z.object({
+  projectId: z.string().uuid('Project ID tidak valid.'),
+  sourceEnv: environmentSchema,
+  targetEnv: environmentSchema,
+  copyValues: z.boolean().optional().default(false),
+});
+
+export interface CloneResult {
+  created: number;
+  skipped: number;
+}
+
+export async function cloneEnvironment(input: z.infer<typeof cloneEnvironmentSchema>): Promise<CloneResult> {
+  const session = await requireSession();
+  const parsed = parseOrThrow(cloneEnvironmentSchema, input);
+
+  if (parsed.sourceEnv === parsed.targetEnv) {
+    throw new Error('Source and target environments must be different.');
+  }
+
+  await assertProjectOwnership(parsed.projectId, session.user.id);
+
+  const sourceSecrets = await db
+    .select()
+    .from(secrets)
+    .where(
+      and(
+        eq(secrets.projectId, parsed.projectId),
+        eq(secrets.environment, parsed.sourceEnv)
+      )
+    );
+
+  const existingTargetKeys = await db
+    .select({ keyName: secrets.keyName })
+    .from(secrets)
+    .where(
+      and(
+        eq(secrets.projectId, parsed.projectId),
+        eq(secrets.environment, parsed.targetEnv)
+      )
+    );
+
+  const existingKeysSet = new Set(existingTargetKeys.map((s) => s.keyName));
+  const toCreate = sourceSecrets.filter((s) => !existingKeysSet.has(s.keyName));
+
+  let created = 0;
+  let skipped = 0;
+
+  for (const source of toCreate) {
+    if (parsed.copyValues) {
+      // Copy encrypted value directly
+      const [createdSecret] = await db
+        .insert(secrets)
+        .values({
+          projectId: parsed.projectId,
+          environment: parsed.targetEnv,
+          keyName: source.keyName,
+          encryptedValue: source.encryptedValue,
+          iv: source.iv,
+          authTag: source.authTag,
+          wrappedDek: source.wrappedDek,
+          dekIv: source.dekIv,
+          dekAuthTag: source.dekAuthTag,
+          description: source.description,
+          createdBy: session.user.id,
+        })
+        .returning({ id: secrets.id });
+
+      await db.insert(auditLogs).values({
+        userId: session.user.id,
+        projectId: parsed.projectId,
+        secretId: createdSecret.id,
+        secretKeyName: source.keyName,
+        environment: parsed.targetEnv,
+        action: 'CREATE_SECRET',
+        metadata: JSON.stringify({ clonedFrom: parsed.sourceEnv, copiedValues: true }),
+      });
+      created++;
+    } else {
+      // Create with empty placeholder value
+      const emptyEncrypted = encryptSecret('');
+      const [createdSecret] = await db
+        .insert(secrets)
+        .values({
+          projectId: parsed.projectId,
+          environment: parsed.targetEnv,
+          keyName: source.keyName,
+          encryptedValue: emptyEncrypted.encryptedValue,
+          iv: emptyEncrypted.iv,
+          authTag: emptyEncrypted.authTag,
+          wrappedDek: emptyEncrypted.wrappedDek,
+          dekIv: emptyEncrypted.dekIv,
+          dekAuthTag: emptyEncrypted.dekAuthTag,
+          description: source.description,
+          createdBy: session.user.id,
+        })
+        .returning({ id: secrets.id });
+
+      await db.insert(auditLogs).values({
+        userId: session.user.id,
+        projectId: parsed.projectId,
+        secretId: createdSecret.id,
+        secretKeyName: source.keyName,
+        environment: parsed.targetEnv,
+        action: 'CREATE_SECRET',
+        metadata: JSON.stringify({ clonedFrom: parsed.sourceEnv, copiedValues: false }),
+      });
+      created++;
+    }
+  }
+
+  skipped = sourceSecrets.length - toCreate.length;
+
+  revalidatePath('/dashboard');
+  return { created, skipped };
 }

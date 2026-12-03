@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { VaultBackdrop } from '@/components/vault-backdrop';
+import CommandPalette from '@/components/command-palette';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -37,9 +39,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="dark">
-      <body className="min-h-screen bg-[#05070B] text-white antialiased">
-        {children}
+    <html lang="en" className="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        />
+      </head>
+      <body className="min-h-screen text-white antialiased">
+        <VaultBackdrop />
+        <div className="relative z-10">{children}</div>
+        <CommandPalette />
         <script
           dangerouslySetInnerHTML={{
             __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js')); }`,

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 256" width="640" height="256">
+  <title>Zentra Vault — Concept C Lockup</title>
+  <g transform="translate(24, 48) scale(0.625)">
+  <path fill="#000000" d="M 72 28 L 184 28 A 44 44 0 0 1 228 72 L 228 117 L 159 117 L 128 86 L 97 117 L 28 117 L 28 72 A 44 44 0 0 1 72 28 Z"/>
+  <path fill="#000000" d="M 28 139 L 97 139 L 128 170 L 159 139 L 228 139 L 228 184 A 44 44 0 0 1 184 228 L 72 228 A 44 44 0 0 1 28 184 Z"/>
+  </g>
+  <text x="210" y="148" font-family="'Schibsted Grotesk', 'Inter', system-ui, sans-serif" font-size="68" font-weight="600" letter-spacing="-0.03em" fill="#000000">Zentra Vault</text>
+</svg>

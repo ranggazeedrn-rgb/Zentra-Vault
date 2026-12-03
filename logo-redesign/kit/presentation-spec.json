@@ -1,0 +1,26 @@
+{
+  "brand": "Zentra Vault",
+  "tagline": "Every key in one quiet vault.",
+  "industry": "developer-tools",
+  "brief": "Encrypted API key & secrets manager per project and environment, redesigned to match the obsidian & cobalt UI/UX system.",
+  "adjectives": ["Precise", "Calm", "Security-first", "Minimalist"],
+  "palette": [
+    {"name": "Obsidian", "hex": "#05070B"},
+    {"name": "Panel", "hex": "#0A0D14"},
+    {"name": "Cobalt", "hex": "#4374E0"},
+    {"name": "Active Cobalt", "hex": "#2F6BF0"},
+    {"name": "Periwinkle", "hex": "#8CB5F8"}
+  ],
+  "concepts": [
+    {
+      "name": "Double-Rail Z",
+      "type": "Letterform / Interlocking Monogram",
+      "symbol": "double-rail-z-symbol.svg",
+      "lockup": "double-rail-z-horizontal.svg",
+      "symbol_on_tile": "double-rail-z-tile.svg",
+      "lockup_on_dark": "double-rail-z-horizontal-dark.svg",
+      "tile_color": "#05070B",
+      "rationale": "Two 60-degree interlocking geometric rails form a razor-clean Z with a uniform precision seam, echoing the obsidian & cobalt UI aesthetic."
+    }
+  ]
+}

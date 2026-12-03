@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Zentra Vault — Concept I: Vault Latch</title>
+  <path fill="#000000" d="M 76 32 L 180 32 A 44 44 0 0 1 224 76 L 224 140 L 99 140 L 147 92 L 32 92 L 32 76 A 44 44 0 0 1 76 32 Z"/>
+  <path fill="#000000" d="M 180 224 L 76 224 A 44 44 0 0 1 32 180 L 32 116 L 157 116 L 109 164 L 224 164 L 224 180 A 44 44 0 0 1 180 224 Z"/>
+</svg>

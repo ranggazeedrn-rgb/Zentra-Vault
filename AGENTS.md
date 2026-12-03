@@ -1,7 +1,12 @@
 # AGENTS.md — Panduan Handoff Zentra Secrets Manager
 
 Dokumen handoff untuk AI coding agent berikutnya di repositori `/sdcard/API-KEY-AJOP`.
-> **Catatan:** Root repo juga menyimpan prototipe statis/PWA (`index.html`, `login.html`, `dashboard.html`, `scripts/`, `styles/`, `sw.js`, `manifest.json`). Fokus pengembangan aktif adalah aplikasi Next.js di `src/` (lihat spesifikasi awal di `ARSITEKTUR-APP.md`).
+> **Catatan:** Repo ini punya tiga lapisan:
+> 1. **Aplikasi Next.js aktif** di `src/` — fokus pengembangan produksi.
+> 2. **Katalog preview statis** di root (`*-preview.html`, `previews-index.html`, `preview.css`, `preview.js`) — eksplorasi desain, tanpa backend.
+> 3. **Prototipe PWA lama** di `legacy/` — arsip, tidak aktif.
+>
+> Jangan memindahkan perubahan preview ke `src/` tanpa izin eksplisit dari user. Preview bukan bukti fitur backend sudah berjalan.
 
 ---
 
@@ -26,6 +31,13 @@ Dokumen handoff untuk AI coding agent berikutnya di repositori `/sdcard/API-KEY-
 ├── next.config.ts                    # Konfigurasi Next.js (serverActions.bodySizeLimit: '1mb')
 ├── package.json                      # Dependencies & scripts
 ├── tsconfig.json                     # Konfigurasi TypeScript (@/* -> ./src/*)
+├── PRODUCT.md                        # Product record (Impeccable) + status implementasi
+├── previews-index.html               # Indeks 32 halaman preview
+├── preview.css                       # Design system preview (token, background, komponen)
+├── preview.js                        # Perilaku bersama + IIFE per halaman preview
+├── *-preview.html                    # 32 halaman preview statis (akun, workspace, produk)
+├── legacy/                           # Prototipe PWA lama (arsip: index, login, dashboard, sw, styles)
+├── public/                           # Logo, favicon, manifest, icon PWA
 ├── src/
 │   ├── db/
 │   │   ├── index.ts                  # Singleton pg.Pool & instance Drizzle (db)
@@ -74,27 +86,67 @@ Dokumen handoff untuk AI coding agent berikutnya di repositori `/sdcard/API-KEY-
 
 ---
 
-## 4. Status Pekerjaan (Done & Next Steps)
+## 4. Preview System (Statis)
+
+Root repo berisi 32 halaman `*-preview.html` + `previews-index.html`. Semua memakai dua file bersama:
+
+- **`preview.css`** — token, background layers, panel, button, field, tab, code, diff, meter, modal, banner.
+- **`preview.js`** — nav scroll state, spotlight panel, parallax ring, dust/constellation, radar, dan IIFE per halaman. Setiap IIFE wajib diawali guard (`if (!el) return;`) agar aman di halaman lain.
+
+### Aturan
+
+1. Jangan mengubah `src/` saat mengerjakan preview, kecuali user meminta port secara eksplisit.
+2. Halaman baru wajib memuat `preview.css`, `preview.js`, font Schibsted Grotesk + IBM Plex Mono, dan shell nav/background yang sama.
+3. Gunakan komponen yang ada (`.panel`, `.field`, `.btn-primary`, `.btn-ghost`, `.env-tab`, `.banner`, `.modal-backdrop`). Jangan membuat kartu di dalam kartu.
+4. Sembunyikan elemen dengan atribut `hidden` atau `element.style.display`; jangan toggle class Tailwind `.hidden`/`.flex` lewat JS.
+5. Tidak boleh ada `href="#"` yang menggantung. Arahkan ke halaman preview nyata atau `previews-index.html`.
+6. Semua animasi harus mati di `prefers-reduced-motion`; efek pointer hanya untuk `(hover: hover) and (pointer: fine)`.
+7. Teks kecil minimal `text-slate-400`; jangan pakai `text-slate-500` untuk teks 11–12px.
+8. Setelah menambah halaman, daftarkan di `previews-index.html` dan pastikan hitungannya benar.
+
+### Verifikasi
+
+```bash
+# 1. Sintaks JS
+node --check preview.js
+
+# 2. Detector desain (target 0 findings)
+bash /root/.config/opencode/skills/impeccable/scripts/impeccable detect --json --changed
+
+# 3. Server preview + cek HTTP
+python3 -m http.server 8080
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/previews-index.html
+```
+
+Target akhir: 0 findings, semua halaman 200, tidak ada link lokal rusak, dan tag `div`/`section`/`ul`/`li`/`form` seimbang.
+
+---
+
+## 5. Status Pekerjaan (Done & Next Steps)
 
 ### Done
 - Fondasi proyek Next.js 15, TypeScript, Tailwind v4, dan konfigurasi Drizzle ORM.
 - Skema database lengkap (`users`, `sessions`, `accounts`, `verifications`, `two_factors`, `projects`, `secrets`, `audit_logs`).
-- Modul Envelope Encryption AES-256-GCM + unit test (`npm run test:crypto` lulus 3/3 test).
+- Modul Envelope Encryption AES-256-GCM + unit test (`npm run test:crypto` lulus 2/2 test).
 - Integrasi Better-Auth (email/password + 2FA TOTP).
 - Seluruh Server Actions CRUD (`projects`, `secrets`, `audit`) beserta validasi Zod, cek kepemilikan, dan audit logging.
 - Halaman `/login`, `/dashboard`, dan komponen UI (`VaultWorkspace`, `SecretList`).
+- Katalog preview statis: 32 halaman fitur + `previews-index.html`, dengan `preview.css` dan `preview.js` bersama.
+- Preview mencakup alur akun/keamanan, versioning & rollback, import `.env`, compare/clone environment, share link, approval, token CLI, RBAC, webhooks, backup, command palette, onboarding, dan notifications.
+- Verifikasi preview: `node --check preview.js` lolos, detector 0 findings, 33 halaman HTTP 200, tidak ada link lokal rusak.
 
 ### Next Steps
-1. Jalankan `npm install` di lingkungan yang mendukung symlink/binari (saat ini `node_modules/.bin` belum tersedia di workspace ini sehingga `tsc` / `next` / `drizzle-kit` belum bisa dieksekusi).
-2. Salin `.env.example` → `.env`, isi `DATABASE_URL`, `BETTER_AUTH_SECRET`, dan generate `MASTER_ENCRYPTION_KEY` baru.
-3. Push/migrasi skema ke PostgreSQL (`npm run db:push` atau `npm run db:generate && npm run db:migrate`).
+1. Jalankan `npm install` ulang di lingkungan yang mendukung symlink/binari. Saat ini `node_modules/.bin` belum tersedia sehingga `tsc` / `next` / `drizzle-kit` belum bisa dipanggil lewat npm script. `node node_modules/typescript/bin/tsc --noEmit` bisa dipakai, tetapi masih gagal pada deklarasi `better-auth`.
+2. `.env` sudah ada dan berisi `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`, dan `MASTER_ENCRYPTION_KEY`. Pastikan nilainya valid dan `MASTER_ENCRYPTION_KEY` 32-byte (64 hex atau 44 base64).
+3. Pastikan PostgreSQL aktif, lalu push/migrasi skema (`npm run db:push` atau `npm run db:generate && npm run db:migrate`).
 4. Jalankan verifikasi penuh: `npm run typecheck`, `npm run lint`, dan `npm run build`.
 5. Uji alur end-to-end di browser (`npm run dev`): register/login, aktivasi & verifikasi 2FA TOTP, CRUD project & secrets, reveal/copy, export `.env`, dan audit logs.
-6. Putuskan apakah prototipe statis/PWA di root perlu dipertahankan atau dihapus/diarsipkan.
+6. Tentukan fitur preview mana yang diport ke `src/` (mulai dari versioning + rollback karena perubahan skema paling murah). Preview tetap statis sampai benar-benar diimplementasikan.
+7. Putuskan status `legacy/` dan apakah file preview (`*-preview.html`, `preview.css`, `preview.js`) perlu di-track ke git atau diarsipkan.
 
 ---
 
-## 5. Perintah Terminal Penting
+## 6. Perintah Terminal Penting
 
 ```bash
 # 1. Install dependencies & siapkan environment
@@ -116,4 +168,9 @@ npm run lint             # next lint
 # 4. Menjalankan Aplikasi
 npm run dev              # development server (http://localhost:3000)
 npm run build && npm run start
+
+# 5. Preview statis (tanpa build)
+python3 -m http.server 8080          # http://localhost:8080/previews-index.html
+node --check preview.js              # cek sintaks JS preview
+bash /root/.config/opencode/skills/impeccable/scripts/impeccable detect --json --changed
 ```

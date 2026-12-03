@@ -18,6 +18,8 @@ export async function getAuditLogs(limit = 50) {
       metadata: auditLogs.metadata,
       createdAt: auditLogs.createdAt,
       projectName: projects.name,
+      secretId: auditLogs.secretId,
+      projectId: auditLogs.projectId,
     })
     .from(auditLogs)
     .leftJoin(projects, eq(auditLogs.projectId, projects.id))

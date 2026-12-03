@@ -14,11 +14,13 @@
     "test:crypto": "node --experimental-strip-types tests/encryption.test.ts"
   },
   "dependencies": {
+    "@types/nodemailer": "^8.0.2",
     "better-auth": "^1.2.8",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
     "lucide-react": "^0.487.0",
     "next": "^15.3.0",
+    "nodemailer": "^10.6.3",
     "pg": "^8.14.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

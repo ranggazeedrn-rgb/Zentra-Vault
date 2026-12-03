@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FolderPlus, History, LogOut, Plus, Smartphone } from 'lucide-react';
+import { Folder, FolderPlus, History, LogOut, Plus, Smartphone } from 'lucide-react';
 import { createProject } from '@/actions/projects';
 import { createSecret, getSecrets, type SecretListItem } from '@/actions/secrets';
 import { getAuditLogs } from '@/actions/audit';
@@ -10,9 +11,6 @@ import type { Environment } from '@/db/schema';
 import { authClient, signOut } from '@/lib/auth-client';
 import { formatErrorMessage, formatKeyNameInput } from '@/lib/utils';
 import { SecretList } from '@/components/secret-list';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 
 interface ProjectItem {
   id: string;
@@ -69,6 +67,8 @@ export function VaultWorkspace({
   const [keyDesc, setKeyDesc] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const currentProject = projects.find((project) => project.id === selectedProjectId);
 
   async function refreshCurrent(projectId = selectedProjectId, env = environment) {
     if (!projectId) {
@@ -185,265 +185,333 @@ export function VaultWorkspace({
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
-      {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0D1017] p-5">
-        <div className="flex items-center gap-3">
-          <img
-            src="/logo/symbol.svg"
-            alt="Zentra Vault"
-            width="40"
-            height="40"
-            className="flex-shrink-0"
-          />
+    <div className="min-h-screen text-white">
+      <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
+        <nav className="nav-pill flex h-12 w-full max-w-6xl items-center justify-between gap-3 rounded-full pl-4 pr-1.5">
+          <Link href="/" className="flex items-center gap-2.5">
+            <img
+              src="/logo/symbol.svg"
+              alt=""
+              width="24"
+              height="24"
+              className="flex-shrink-0"
+            />
+            <span className="text-sm font-semibold tracking-tight">Zentra Vault</span>
+          </Link>
+
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setTab('secrets')}
+              className={`tab ${tab === 'secrets' ? 'is-active' : ''}`}
+            >
+              Secrets
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTab('audit');
+                setError(null);
+                getAuditLogs(50)
+                  .then(setLogs)
+                  .catch((err) =>
+                    setError(formatErrorMessage(err, 'Gagal memuat audit logs.'))
+                  );
+              }}
+              className={`tab ${tab === 'audit' ? 'is-active' : ''}`}
+            >
+              Audit
+            </button>
+            <button
+              type="button"
+              onClick={() => setShow2faModal((value) => !value)}
+              className="ml-1 hidden items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/5 sm:inline-flex"
+            >
+              <Smartphone className="h-3.5 w-3.5" aria-hidden />
+              {twoFactorEnabled ? '2FA on' : '2FA off'}
+            </button>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="icon-btn"
+              aria-label="Sign out"
+              title="Sign out"
+            >
+              <LogOut className="h-4 w-4" aria-hidden />
+            </button>
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[11px] font-semibold text-slate-200"
+              title={userEmail}
+            >
+              {userEmail.slice(0, 1).toUpperCase()}
+            </span>
+          </div>
+        </nav>
+      </header>
+
+      <main className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-lg font-bold tracking-tight">Zentra Vault</h1>
-            <p className="text-xs text-slate-400">
-              Envelope AES-256-GCM • {userEmail}
+            <p className="text-[11px] uppercase tracking-wider text-slate-400">
+              Projects / {currentProject?.slug ?? 'workspace'}
+            </p>
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+              {currentProject?.name ?? 'No project yet'}
+            </h1>
+            <p className="mt-1 text-sm text-slate-400">
+              {secrets.length} {secrets.length === 1 ? 'secret' : 'secrets'} in{' '}
+              {environment}.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Button
-            variant={tab === 'secrets' ? 'default' : 'secondary'}
-            size="sm"
-            onClick={() => setTab('secrets')}
-          >
-            Secrets
-          </Button>
-          <Button
-            variant={tab === 'audit' ? 'default' : 'secondary'}
-            size="sm"
-            onClick={() => {
-              setTab('audit');
-              setError(null);
-              getAuditLogs(50)
-                .then(setLogs)
-                .catch((err) =>
-                  setError(formatErrorMessage(err, 'Gagal memuat audit logs.'))
-                );
-            }}
-          >
-            <History className="h-3.5 w-3.5" />
-            Audit Logs
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setShow2faModal((v) => !v)}
-          >
-            <Smartphone className="h-3.5 w-3.5" />
-            {twoFactorEnabled ? '2FA Aktif' : 'Aktifkan 2FA'}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-3.5 w-3.5" />
-            Keluar
-          </Button>
-        </div>
-      </header>
-
-      {error && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-          {error}
-        </div>
-      )}
-
-      {show2faModal && (
-        <section className="space-y-3 rounded-2xl border border-blue-500/30 bg-[#0D1017] p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">
-              {twoFactorEnabled ? 'Kelola Two-Factor Authentication (2FA)' : 'Aktifkan 2FA TOTP'}
-            </h2>
-            <Button variant="ghost" size="sm" onClick={() => setShow2faModal(false)}>
-              Tutup
-            </Button>
+        {error && (
+          <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {error}
           </div>
-          {totpUri && (
-            <div className="space-y-2 rounded-xl border border-white/10 bg-[#111520] p-3 text-xs">
-              <p className="text-slate-300">
-                Salin URI TOTP ini ke aplikasi authenticator Anda (Google Authenticator / Authy):
-              </p>
-              <code className="block break-all font-mono text-[11px] text-blue-300">
-                {totpUri}
-              </code>
-              {backupCodes.length > 0 && (
-                <p className="text-slate-400">
-                  Backup codes: <span className="font-mono text-slate-200">{backupCodes.join(', ')}</span>
-                </p>
-              )}
-            </div>
-          )}
-          <form onSubmit={handleToggle2FA} className="flex flex-wrap gap-2">
-            <Input
-              type="password"
-              placeholder="Konfirmasi password akun Anda"
-              value={twoFaPassword}
-              onChange={(e) => setTwoFaPassword(e.target.value)}
-              className="max-w-xs"
-              required
-            />
-            <Button
-              type="submit"
-              variant={twoFactorEnabled ? 'destructive' : 'default'}
-              size="sm"
-              disabled={submitting}
-            >
-              {twoFactorEnabled ? 'Nonaktifkan 2FA' : 'Aktifkan 2FA'}
-            </Button>
-          </form>
-        </section>
-      )}
+        )}
 
-      {tab === 'secrets' ? (
-        <div className="space-y-6">
-          {/* Project Switcher & Create Project */}
-          <section className="grid gap-4 rounded-2xl border border-white/10 bg-[#0D1017] p-5 md:grid-cols-2">
-            <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Project Aktif
-              </label>
-              <select
-                className="h-10 w-full rounded-xl border border-white/10 bg-[#111520] px-3 text-sm text-white focus:border-[#4C87FF] focus:outline-none"
-                value={selectedProjectId}
-                onChange={(e) => handleSelectProject(e.target.value)}
+        {show2faModal && (
+          <section className="panel mt-4 space-y-3 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-sm font-semibold">
+                {twoFactorEnabled ? 'Manage two-factor authentication' : 'Enable 2FA'}
+              </h2>
+              <button
+                type="button"
+                className="text-xs text-slate-400 transition hover:text-white"
+                onClick={() => setShow2faModal(false)}
               >
-                {projects.length === 0 ? (
-                  <option value="">Belum ada project</option>
-                ) : (
-                  projects.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))
-                )}
-              </select>
+                Close
+              </button>
             </div>
 
-            <form onSubmit={handleCreateProject} className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Buat Project Baru
-              </label>
-              <div className="flex gap-2">
-                <Input
-                  placeholder="Misal: Web App A"
+            {totpUri && (
+              <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
+                <p className="text-slate-300">
+                  Add this TOTP URI to your authenticator app (Google
+                  Authenticator / Authy):
+                </p>
+                <code className="block break-all font-mono text-[11px] text-[#8CB5F8]">
+                  {totpUri}
+                </code>
+                {backupCodes.length > 0 && (
+                  <p className="text-slate-400">
+                    Backup codes:{' '}
+                    <span className="font-mono text-slate-200">
+                      {backupCodes.join(', ')}
+                    </span>
+                  </p>
+                )}
+              </div>
+            )}
+
+            <form onSubmit={handleToggle2FA} className="flex flex-wrap gap-2">
+              <input
+                type="password"
+                placeholder="Confirm your account password"
+                value={twoFaPassword}
+                onChange={(e) => setTwoFaPassword(e.target.value)}
+                className="field max-w-xs"
+                required
+              />
+              <button
+                type="submit"
+                className={twoFactorEnabled ? 'btn-ghost' : 'btn-primary'}
+                disabled={submitting}
+              >
+                {twoFactorEnabled ? 'Disable 2FA' : 'Enable 2FA'}
+              </button>
+            </form>
+          </section>
+        )}
+
+        {tab === 'secrets' ? (
+          <div className="mt-6 grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
+            <aside className="panel h-fit p-2">
+              <p className="px-2 pt-1 text-[11px] uppercase tracking-wider text-slate-400">
+                Projects
+              </p>
+              <nav className="mt-2 space-y-0.5">
+                {projects.length === 0 && (
+                  <p className="px-2.5 py-2 text-sm text-slate-400">No projects yet</p>
+                )}
+                {projects.map((project) => {
+                  const active = project.id === selectedProjectId;
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={() => handleSelectProject(project.id)}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition ${
+                        active
+                          ? 'bg-white/[0.06] text-white'
+                          : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                      }`}
+                    >
+                      <Folder
+                        className={`h-4 w-4 flex-shrink-0 ${
+                          active ? 'text-[#8CB5F8]' : 'text-slate-500'
+                        }`}
+                        aria-hidden
+                      />
+                      <span className="truncate">{project.name}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <form
+                onSubmit={handleCreateProject}
+                className="mt-3 space-y-2 border-t border-white/[0.07] pt-3"
+              >
+                <input
+                  className="field"
+                  placeholder="New project name"
                   value={newProjectName}
                   onChange={(e) => setNewProjectName(e.target.value)}
                 />
-                <Button type="submit" variant="secondary" disabled={submitting}>
-                  <FolderPlus className="h-4 w-4" />
-                  Buat
-                </Button>
-              </div>
-            </form>
-          </section>
-
-          {/* Environment Tabs */}
-          <div className="flex gap-2 rounded-2xl border border-white/10 bg-[#0D1017] p-1.5">
-            {ENVIRONMENTS.map((env) => (
-              <button
-                key={env}
-                type="button"
-                onClick={() => handleSelectEnv(env)}
-                className={`flex-1 rounded-xl py-2 text-xs font-semibold capitalize transition cursor-pointer ${
-                  environment === env
-                    ? 'bg-gradient-to-r from-[#4374E0] to-[#8CB5F8] text-white shadow'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {env}
-              </button>
-            ))}
-          </div>
-
-          {/* Add Secret Form */}
-          {selectedProjectId && (
-            <form
-              onSubmit={handleAddSecret}
-              className="grid gap-3 rounded-2xl border border-white/10 bg-[#0D1017] p-5 sm:grid-cols-12"
-            >
-              <div className="sm:col-span-3">
-                <Input
-                  placeholder="KEY_NAME (e.g. OPENAI_API_KEY)"
-                  value={keyName}
-                  onChange={(e) => setKeyName(formatKeyNameInput(e.target.value))}
-                  required
-                />
-              </div>
-              <div className="sm:col-span-4">
-                <Input
-                  type="password"
-                  placeholder="Nilai secret / API key"
-                  value={keyValue}
-                  onChange={(e) => setKeyValue(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="sm:col-span-3">
-                <Input
-                  placeholder="Deskripsi (opsional)"
-                  value={keyDesc}
-                  onChange={(e) => setKeyDesc(e.target.value)}
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <Button type="submit" className="w-full" disabled={submitting}>
-                  <Plus className="h-4 w-4" />
-                  Simpan
-                </Button>
-              </div>
-            </form>
-          )}
-
-          {/* Secret List */}
-          {selectedProjectId && (
-            <SecretList
-              projectId={selectedProjectId}
-              environment={environment}
-              secrets={secrets}
-              onRefresh={() => refreshCurrent(selectedProjectId, environment)}
-            />
-          )}
-        </div>
-      ) : (
-        /* Audit Logs */
-        <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#0D1017]">
-          <div className="border-b border-white/8 px-5 py-3.5">
-            <h2 className="text-sm font-semibold text-white">
-              Audit Logs Aktivitas Sensitif
-            </h2>
-          </div>
-          {logs.length === 0 ? (
-            <p className="px-5 py-10 text-center text-sm text-slate-500">
-              Belum ada aktivitas tercatat.
-            </p>
-          ) : (
-            <ul className="divide-y divide-white/6">
-              {logs.map((log) => (
-                <li
-                  key={log.id}
-                  className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs"
+                <button
+                  type="submit"
+                  className="btn-ghost w-full"
+                  disabled={submitting}
                 >
-                  <div className="flex items-center gap-2.5">
-                    <Badge variant={log.action === 'DELETE_SECRET' ? 'danger' : 'default'}>
-                      {log.action}
-                    </Badge>
-                    <span className="font-mono text-slate-200">
-                      {log.secretKeyName || log.projectName || '—'}
-                    </span>
-                    {log.environment && (
-                      <span className="text-slate-500">({log.environment})</span>
-                    )}
+                  <FolderPlus className="h-4 w-4" aria-hidden />
+                  Create project
+                </button>
+              </form>
+            </aside>
+
+            <div className="min-w-0 space-y-4">
+              <div
+                className="flex w-fit flex-wrap items-center gap-1 rounded-full border border-white/10 bg-white/[0.02] p-1"
+                role="group"
+                aria-label="Environment"
+              >
+                {ENVIRONMENTS.map((env) => (
+                  <button
+                    key={env}
+                    type="button"
+                    onClick={() => handleSelectEnv(env)}
+                    className={`env-tab ${environment === env ? 'is-active' : ''}`}
+                  >
+                    {env}
+                  </button>
+                ))}
+              </div>
+
+              {selectedProjectId && (
+                <form
+                  onSubmit={handleAddSecret}
+                  className="panel grid gap-3 p-3 sm:grid-cols-12"
+                >
+                  <div className="sm:col-span-3">
+                    <input
+                      className="field font-mono"
+                      placeholder="KEY_NAME"
+                      value={keyName}
+                      onChange={(e) => setKeyName(formatKeyNameInput(e.target.value))}
+                      required
+                    />
                   </div>
-                  <span className="text-slate-500">
-                    {new Date(log.createdAt).toLocaleString('id-ID')}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
+                  <div className="sm:col-span-4">
+                    <input
+                      className="field"
+                      type="password"
+                      placeholder="Secret value"
+                      value={keyValue}
+                      onChange={(e) => setKeyValue(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="sm:col-span-3">
+                    <input
+                      className="field"
+                      placeholder="Description (optional)"
+                      value={keyDesc}
+                      onChange={(e) => setKeyDesc(e.target.value)}
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <button
+                      type="submit"
+                      className="btn-primary w-full"
+                      disabled={submitting}
+                    >
+                      <Plus className="h-4 w-4" aria-hidden />
+                      Save
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {selectedProjectId ? (
+                <SecretList
+                  projectId={selectedProjectId}
+                  environment={environment}
+                  secrets={secrets}
+                  onRefresh={() => refreshCurrent(selectedProjectId, environment)}
+                />
+              ) : (
+                <div className="panel px-4 py-10 text-center">
+                  <p className="text-sm text-slate-200">Create a project to begin</p>
+                  <p className="mt-1 text-xs text-slate-400">
+                    Secrets live inside a project and an environment.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <section className="panel mt-6 overflow-hidden">
+            <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
+              <h2 className="flex items-center gap-2 text-sm font-semibold">
+                <History className="h-4 w-4 text-slate-400" aria-hidden />
+                Audit log
+              </h2>
+              <span className="text-xs text-slate-400">{logs.length} entries</span>
+            </div>
+
+            {logs.length === 0 ? (
+              <p className="px-4 py-10 text-center text-sm text-slate-400">
+                No activity recorded yet.
+              </p>
+            ) : (
+              <ul className="divide-y divide-white/[0.06]">
+                {logs.map((log) => (
+                  <li
+                    key={log.id}
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span
+                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${
+                          log.action === 'DELETE_SECRET'
+                            ? 'bg-red-500/15 text-red-300'
+                            : 'bg-[#8CB5F8]/15 text-[#8CB5F8]'
+                        }`}
+                      >
+                        {log.action}
+                      </span>
+                      <span className="truncate font-mono text-[11px] text-slate-300">
+                        {log.secretKeyName || log.projectName || '—'}
+                      </span>
+                      {log.environment && (
+                        <span className="text-[11px] text-slate-400">
+                          ({log.environment})
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[11px] text-slate-400">
+                      {new Date(log.createdAt).toLocaleString('id-ID')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+      </main>
     </div>
   );
 }

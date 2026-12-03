@@ -2,9 +2,10 @@
 
 Brankas manajemen & penyimpanan **API Key** dengan estetika **Deep Obsidian Dark Mode** + **Atmospheric Cobalt-Periwinkle Glow**.
 
-> **Catatan:** Repositori ini terdiri dari dua bagian:
+> **Catatan:** Repositori ini terdiri dari tiga bagian:
 > 1. **Next.js App** (aktif) di folder `src/` — aplikasi produksi dengan backend PostgreSQL, Drizzle ORM, Better-Auth, dan envelope encryption AES-256-GCM.
-> 2. **Static/PWA Prototipe** (legacy) di root (`index.html`, `login.html`, `dashboard.html`, `scripts/`, `styles/`, `sw.js`) — web app tanpa build-step untuk demonstrasi cepat.
+> 2. **Preview UI** (statis) di root — 32 halaman HTML + `previews-index.html` untuk eksplorasi desain, memakai `preview.css` dan `preview.js`. Tidak terhubung ke backend.
+> 3. **Static/PWA Prototipe** (legacy) di folder `legacy/` — prototipe lama tanpa build-step, disimpan sebagai arsip.
 
 ---
 
@@ -23,7 +24,7 @@ Aplikasi utama dibangun dengan Next.js 15, React 19, TypeScript, Tailwind CSS v4
 # 1. Install dependencies
 npm install
 
-# 2. Salin template env dan isi nilai yang diperlukan
+# 2. Salin template env (lewati jika .env sudah ada)
 cp .env.example .env
 
 # 3. Generate MASTER_ENCRYPTION_KEY (32 byte hex)
@@ -54,6 +55,77 @@ Buka **http://localhost:3000**.
 | `npm run typecheck` | TypeScript type checking (`tsc --noEmit`) |
 | `npm run lint` | ESLint |
 | `npm run test:crypto` | Unit test enkripsi (`node --experimental-strip-types`) |
+
+---
+
+## 🖼️ Preview UI (Statis)
+
+Katalog desain berisi **32 halaman fitur + 1 index**, semuanya memakai `preview.css` dan `preview.js` yang sama. Tidak butuh build-step dan tidak terhubung ke database, auth, atau enkripsi.
+
+```bash
+python3 -m http.server 8080
+```
+
+Buka **http://localhost:8080/previews-index.html**.
+
+> Halaman preview adalah eksplorasi desain, bukan bukti fitur backend sudah berjalan. Interaksinya demo lokal di browser.
+
+### Akun & sign-in (16 halaman)
+
+| Halaman | Isi |
+|---|---|
+| [Landing](landing-preview.html) | Hero, vault panel, security row |
+| [Sign in](login-preview.html) | Email, password, tantangan 2FA |
+| [Forgot password](forgot-password-preview.html) | Link reset sekali pakai |
+| [Verify email](email-verify-preview.html) | Kode 6 digit + timer resend |
+| [Locked out](lockout-preview.html) | Batas percobaan + countdown |
+| [Account](account-preview.html) | Profil, workspace, ringkasan keamanan |
+| [Change email](email-change-preview.html) | Konfirmasi dua arah |
+| [Change password](password-change-preview.html) | Strength, reuse, TOTP |
+| [Devices & sessions](sessions-preview.html) | Sesi aktif, trusted devices |
+| [Login history](login-history-preview.html) | Sukses, gagal, perangkat baru |
+| [Recovery codes](recovery-codes-preview.html) | 10 kode sekali pakai |
+| [Reset two-factor](two-factor-reset-preview.html) | Recovery code, delay 24 jam, admin |
+| [Passkeys](passkey-preview.html) | Touch ID, Face ID, security key |
+| [Security alerts](security-notifications-preview.html) | Enam alert wajib |
+| [Notification preferences](notification-preferences-preview.html) | Matriks email / in-app |
+| [Delete account](delete-account-preview.html) | Grace period + export data |
+
+### Workspace (16 halaman)
+
+| Halaman | Isi |
+|---|---|
+| [Dashboard](dashboard-preview.html) | Projects, secrets, audit, rotation, health |
+| [Secret detail](secret-detail-preview.html) | Versi, rollback, step-up reveal, rotasi |
+| [Access log](secret-access-log-preview.html) | Siapa yang reveal key ini |
+| [Secret references](secret-references-preview.html) | Nilai tersusun dari key lain |
+| [Import .env](import-preview.html) | Diff sebelum apply |
+| [Compare environments](compare-preview.html) | staging vs production |
+| [Clone environment](env-clone-preview.html) | Struktur tanpa nilai |
+| [Share a secret](share-link-preview.html) | Link kedaluwarsa, sekali lihat |
+| [Approvals](approval-preview.html) | Four-eyes untuk production |
+| [CLI & API](tokens-preview.html) | Service token dan scope |
+| [Team & security](settings-preview.html) | RBAC, master key, audit |
+| [Webhooks](webhooks-preview.html) | Event bertanda tangan untuk CI |
+| [Encrypted backup](backup-preview.html) | Export dan restore |
+| [Command palette](command-palette-preview.html) | Navigasi keyboard-first |
+| [Notifications](notifications-preview.html) | Security, rotasi, approval |
+| [Getting started](onboarding-preview.html) | Checklist dan docs |
+
+### Sistem desain preview
+
+- **Font:** Schibsted Grotesk (UI) + IBM Plex Mono (key/value).
+- **Warna:** obsidian `#05070B`, panel `#0A0D14`, cobalt `#4374E0`, periwinkle `#8CB5F8`.
+- **Permukaan:** navigasi pill transparan, panel inset dengan border `white/10`, tanpa kartu bersarang.
+- **Latar:** vault-arc ring, dial titik, aurora cobalt/cyan, dust + constellation, radar sweep lambat, vignette, grain.
+- **Motion:** semua animasi mati saat `prefers-reduced-motion`; efek pointer hanya untuk `(hover: hover) and (pointer: fine)`.
+- **Interaksi:** pencarian, filter environment, reveal + hitung mundur, copy, restore versi, import diff, pembuatan token, dan filter audit berjalan lokal.
+
+Cek cepat setelah mengubah preview:
+
+```bash
+node --check preview.js
+```
 
 ---
 
@@ -99,13 +171,14 @@ File siap pakai di `public/`:
 
 ## 📱 Static/PWA Prototipe (Legacy)
 
-Untuk demonstrasi cepat tanpa build-step:
+Prototipe lama dipindah ke folder `legacy/` dan tidak lagi menjadi fokus pengembangan. Untuk melihatnya:
 
 ```bash
-python3 -m http.server 8080
+cd legacy
+python3 -m http.server 8081
 ```
 
-Buka **http://localhost:8080** di browser.
+Buka **http://localhost:8081** di browser.
 
 ### Install sebagai aplikasi (PWA)
 - **Android (Chrome):** menu ⋮ → *Tambahkan ke layar utama*.
@@ -113,14 +186,15 @@ Buka **http://localhost:8080** di browser.
 
 Struktur file legacy:
 ```
-index.html              # Halaman Welcome / Landing
-login.html              # Halaman Masuk / Master Passcode
-dashboard.html          # Dashboard Vault
-manifest.json           # PWA manifest
-sw.js                   # Service worker (offline-first)
-assets/icon.svg         # Ikon app
-styles/                 # Token warna & styling
-scripts/                # Logic landing, login, dashboard, storage, crypto
+legacy/
+├── index.html              # Halaman Welcome / Landing
+├── login.html              # Halaman Masuk / Master Passcode
+├── dashboard.html          # Dashboard Vault
+├── manifest.json           # PWA manifest
+├── sw.js                   # Service worker (offline-first)
+├── assets/icon.svg         # Ikon app
+├── styles/                 # Token warna & styling
+└── scripts/                # Logic landing, login, dashboard, storage, crypto
 ```
 
 ---
@@ -145,6 +219,9 @@ scripts/                # Logic landing, login, dashboard, storage, crypto
 | `src/db/` | PostgreSQL pool + skema Drizzle |
 | `src/lib/` | Auth, encryption, session, utils |
 | `tests/` | Unit test enkripsi dan validasi |
+| `*-preview.html`, `previews-index.html` | Katalog preview statis (desain) |
+| `preview.css`, `preview.js` | Design system dan interaksi preview |
+| `legacy/` | Prototipe PWA lama (arsip, tidak aktif) |
 
 ---
 

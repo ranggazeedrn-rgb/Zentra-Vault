@@ -46,3 +46,15 @@ export const auth = betterAuth({
     nextCookies(),
   ],
 });
+
+export async function verifyPassword(userId: string, password: string): Promise<boolean> {
+  try {
+    const result = await auth.api.verifyPassword({
+      body: { password },
+      headers: new Headers({ 'x-user-id': userId }),
+    });
+    return result?.success === true;
+  } catch {
+    return false;
+  }
+}
