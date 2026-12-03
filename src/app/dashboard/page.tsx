@@ -22,7 +22,7 @@ export default async function DashboardPage() {
   return (
     <VaultWorkspace
       userEmail={session.user.email}
-      initialTwoFactorEnabled={Boolean(session.user.twoFactorEnabled)}
+      initialTwoFactorEnabled={Boolean((session.user as { twoFactorEnabled?: boolean | null }).twoFactorEnabled)}
       initialProjects={projects}
       initialSecrets={initialSecrets}
       initialLogs={initialLogs}
