@@ -18,8 +18,8 @@ export default function AppShell({
   // Tutup mobile menu dan command palette saat pathname berubah
   useEffect(() => {
     // Reset states saat navigasi
-    const element = document.querySelector('[data-mobile-menu]');
-    const cmdElement = document.querySelector('[data-command-palette]');
+    const element = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    const cmdElement = document.querySelector<HTMLElement>('[data-command-palette]');
     if (element) {
       // Force close by removing open class or resetting state
       element.style.transform = 'translateX(100%)';
