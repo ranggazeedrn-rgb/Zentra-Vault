@@ -148,9 +148,9 @@ input[type="radio"] {
   border-radius: 9999px;
   background: conic-gradient(
     from 0deg,
-    rgba(76, 135, 255, 0.11) 0deg,
-    rgba(76, 135, 255, 0.05) 18deg,
-    rgba(76, 135, 255, 0.015) 42deg,
+    rgba(76, 135, 255, 0.25) 0deg,
+    rgba(76, 135, 255, 0.12) 18deg,
+    rgba(76, 135, 255, 0.03) 42deg,
     transparent 74deg,
     transparent 360deg
   );

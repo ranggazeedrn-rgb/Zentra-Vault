@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="banner.png">
-    <img alt="Zentra Vault — API Key & Secrets Manager" src="banner.png" width="100%" max-width="1500">
+    <source media="(prefers-color-scheme: dark)" srcset="banner.svg">
+    <img alt="Zentra Vault — API Key & Secrets Manager" src="banner.svg" width="100%" max-width="1500">
   </picture>
 </p>
 
