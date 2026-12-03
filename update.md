@@ -1,40 +1,32 @@
-# Update Log — Logo Cleanup & Repository Tidy
+# Update Log
 
-## Overview
-Cleaned up root repository, applied new Double-Rail Z logo, and moved specification documents to `docs/`.
+All changes since the last commit. Maintained in reverse chronological order.
 
-## Changes Made
+## 2026-12-03 — Session: wrap useSearchParams in Suspense + radar + README
 
-### 1. Logo Applied
-- Replaced `public/logo/symbol.svg` with new **Double-Rail Z** design from `logo-redesign/kit/exports/`
-- Updated `public/logo/symbol-reversed.svg` with black variant
-- 23 `<img src="/logo/symbol.svg">` references across `src/` now point to the new logo
+### fix: wrap useSearchParams in Suspense boundary for static prerendering
+- `src/app/forgot-password/page.tsx` — Added `import { Suspense } from 'react'` and wrapped return JSX in `<Suspense fallback={<div className="min-h-screen bg-[#05070B]"}>}`
+- `src/app/reset-password/page.tsx` — Same Suspense wrapper addition
+- `src/app/verify-email/page.tsx` — Same Suspense wrapper addition
+- `src/app/lockout/page.tsx` — Same Suspense wrapper addition (also refactored conditional rendering into `content` const for valid JSX)
+- **Verification:** `tsc --noEmit` passes with 0 errors ✅
 
-### 2. Root Folder Cleanup
-- **Removed:** `logo/` folder (old brand assets)
-- **Removed:** `logo-redesign/` folder (concept files)
-- **Removed/already gone:** `preview.css`, `preview.js`, `tsconfig.test.json`, `tsconfig.test2.json` (root)
-- **Removed:** all preview HTML files (`*-preview.html`, `previews-index.html`) from root
+### feat: increase radar visibility + update README banner to SVG
+- `src/app/globals.css` — Increased `.bg-radar` conic-gradient opacity from `rgba(76, 135, 255, 0.11/0.05/0.015)` → `rgba(76, 135, 255, 0.25/0.12/0.03)` for better visibility against obsidian background
+- `README.md` — Changed banner source from `banner.png` → `banner.svg` (resolution-independent, matches design system vector assets)
 
-### 3. Documentation Moved
-Moved specification documents from root to `docs/`:
-- `ARSITEKTUR-APP.md` → `docs/ARSITEKTUR-APP.md`
-- `PRODUCT.md` → `docs/PRODUCT.md`
-- `Design Specification - API Key Vault.md` → `docs/Design Specification - API Key Vault.md`
+### git operations
+- `git add --all && git commit -m "feat: increase radar visibility + update README banner to SVG"`
+- `git push origin main` — successful, 2 new commits on `main`
 
-### 4. Git State
-- Commit `7b54870`: "chore: apply new Double-Rail Z logo and clean up root repository"
-- All changes committed and pushed to `origin/main`
+---
 
-## Files Summary
-| Category | Count/Status |
-|---|---|
-| New logo SVG files in `public/logo/` | 2 (`symbol.svg`, `symbol-reversed.svg`) |
-| References updated across `src/` | 23 elements |
-| Docs moved to `docs/` | 3 files |
-| Removed from root | `logo/`, `logo-redesign/`, preview files, test configs |
+## Previous commits (for context)
 
-## Verification
-- `npm run typecheck` passes (6 pre-existing better-auth type errors, not blocking runtime)
-- Build runs via `node node_modules/next/dist/bin/next build` (ARM64 Termux limitation, not code issue)
-- All 32 preview pages and 16 workspace pages still functional with new logo
+| Commit | SHA | Message |
+|--------|-----|---------|
+| `dc28d3c` | `dc28d3c` | feat: increase radar visibility + update README banner to SVG |
+| `52e0e3e` | `52e0e3e` | fix: wrap useSearchParams in Suspense boundary for static prerendering |
+| `55efb57` | `55efb57` | fix: resolve TypeScript errors - twoFactor plugin type mismatch, authClient methods, verifyPassword |
+| `2d0b299` | `2d0b299` | feat(branding): apply Double-Rail Z logo + banner; clean up root repo |
+| `6c0f3a3` | `6c0f3a3` | feat(branding): apply Double-Rail Z logo + banner; clean up root repo |
