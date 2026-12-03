@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, Lock, ArrowRight, Menu, X } from 'lucide-react';
+import { Search, Lock, ArrowRight, Menu, X, Fingerprint } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 
 export default function LoginPage() {

@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { GlobalNavbar } from '@/components/global-navbar';
-import { CommandPalette } from '@/components/command-palette';
+import CommandPalette from '@/components/command-palette';
 
 // AppShell: Wrapper yang menyematkan GlobalNavbar dan CommandPalette ke seluruh halaman
 export default function AppShell({

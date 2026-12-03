@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, Shield, LogOut, Search, User, Settings, Mail, Lock, Key, Monitor, Moon, Sun, Mail as MailIcon, AlertCircle, Folder, FolderPlus, History, Eye, EyeOff, Check, Copy, Download, Upload, GitCompare, ChevronRight, X as XIcon, Settings as SettingsIcon, Shield as ShieldIcon, Users, Passkey, Lock2, LockOpen, RefreshCw, LogOut as LogOutIcon, Menu as MenuIcon } from 'lucide-react';
+import { Menu, X, Shield, LogOut, Search, User, Settings, Mail, Lock, Key, Monitor, Moon, Sun, Mail as MailIcon, AlertCircle, Folder, FolderPlus, History, Eye, EyeOff, Check, Copy, Download, Upload, GitCompare, ChevronRight, X as XIcon, Settings as SettingsIcon, Shield as ShieldIcon, Users, KeyRound, LockKeyhole, LockOpen, RefreshCw, LogOut as LogOutIcon, Menu as MenuIcon } from 'lucide-react';
 
 import { useToast } from '@/components/ui/toast';
 import { getProjects } from '@/actions/projects';
