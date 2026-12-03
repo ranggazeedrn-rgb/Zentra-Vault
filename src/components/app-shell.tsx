@@ -1,6 +1,5 @@
 'use client';
 
-import { children } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import Link from 'next/link';
