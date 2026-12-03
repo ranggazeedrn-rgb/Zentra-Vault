@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1500, height=500">
+  <title>Zentra Vault — Banner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @keyframes aurora-shift {
+      0%, 100% { transform: translate3d(-20%, -10%, 0) rotate(-5deg); }
+      25% { transform: translate3d(10%, 5%, 0) rotate(2deg); }
+      50% { transform: translate3d(5%, -15%, 0) rotate(-3deg); }
+      75% { transform: translate3d(-15%, 8%, 0) rotate(1deg); }
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.15); opacity: 0.15; }
+      100% { transform: scale(1); opacity: 0.4; }
+    }
+    @keyframes scan-line {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .banner {
+      width: 1500px;
+      height: 500px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+      background: #05070B;
+      color: #FFFFFF;
+    }
+    .bg-layers {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .aurora {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(120px);
+      opacity: 0.6;
+      animation: aurora-shift 18s ease-in-out infinite;
+    }
+    .aurora-1 {
+      width: 800px; height: 800px;
+      background: radial-gradient(circle at 30% 30%, #2F6BF0 0%, #4374E0 40%, transparent 70%);
+      top: -200px; left: -100px;
+    }
+    .aurora-2 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle at 70% 70%, #8CB5F8 0%, #4374E0 50%, transparent 70%);
+      bottom: -150px; right: -50px;
+      animation-delay: -6s;
+    }
+    .aurora-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle at 50% 50%, #1E3A8A 0%, #0F172A 60%, transparent 80%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.3;
+      animation-delay: -12s;
+    }
+    .vault-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 320px; height: 320px;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      border: 1px solid rgba(67, 116, 224, 0.15);
+      animation: pulse-ring 6s ease-in-out infinite;
+    }
+    .vault-ring::before {
+      content: '';
+      position: absolute;
+      inset: 12%;
+      border-radius: inherit;
+      border: 1px solid rgba(140, 181, 248, 0.08);
+    }
+    .scan-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(67, 116, 224, 0.08) 50%, transparent 100%);
+      animation: scan-line 4s linear infinite;
+      pointer-events: none;
+    }
+    .noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(5,7,11,0.8) 100%);
+      pointer-events: none;
+    }
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0 80px;
+    }
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 700px;
+    }
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      animation: float 4s ease-in-out infinite;
+    }
+    .logo-symbol {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .logo-symbol svg {
+      width: 100%;
+      height: 100%;
+    }
+    .brand-name {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      background: linear-gradient(135deg, #FFFFFF 0%, #8CB5F8 50%, #4374E0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline {
+      font-size: 16px;
+      font-weight: 400;
+      color: #94A3B8;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .headline {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 640px;
+    }
+    .headline .highlight {
+      background: linear-gradient(135deg, #4374E0 0%, #8CB5F8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtext {
+      font-size: 20px;
+      font-weight: 400;
+      color: #94A3B8;
+      line-height: 1.5;
+      max-width: 520px;
+      margin-top: 8px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      font-weight: 500;
+      color: #CBD5E1;
+      font-family: 'Space Grotesk', monospace;
+    }
+    .badge.accent {
+      border-color: rgba(67, 116, 224, 0.4);
+      background: rgba(67, 116, 224, 0.12);
+      color: #8CB5F8;
+    }
+    .badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2F6BF0 0%, #4374E0 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 32px rgba(47, 107, 240, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(47, 107, 240, 0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: #E2E8F0;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+    }
+    .stats {
+      display: flex;
+      gap: 40px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      width: 100%;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-value {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .reduced-motion .aurora,
+    .reduced-motion .vault-ring,
+    .reduced-motion .scan-overlay,
+    .reduced-motion .logo-group,
+    .reduced-motion .btn {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .banner { animation: none !important; }
+      .aurora, .vault-ring, .scan-overlay, .logo-group, .btn { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner" role="img" aria-label="Zentra Vault — API Key & Secrets Manager banner">
+    <div class="bg-layers">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+      <div class="vault-ring"></div>
+      <div class="scan-overlay"></div>
+      <div class="noise"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="content">
+      <div class="left">
+        <div class="logo-group">
+          <div class="logo-symbol">
+            <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" fill="none">
+              <path d="M 44 34 L 214 34 L 214 66 L 162.04 156 L 125.04 156 L 177 66 L 44 66 Z" fill="#4374E0"/>
+              <path d="M 212 222 L 42 222 L 42 190 L 93.96 100 L 130.96 100 L 79 190 L 212 190 Z" fill="#2F6BF0"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Zentra Vault</div>
+            <div class="tagline">API Key &amp; Secrets Manager</div>
+          </div>
+        </div>
+        <h1 class="headline">Every key in one <span class="highlight">quiet vault</span></h1>
+        <p class="subtext">Envelope encryption (AES-256-GCM). Per-project, per-environment. Zero plaintext to client. Full audit trail.</p>
+        <div class="badges">
+          <span class="badge accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M12 15V9M12 9l3 3-3 3"/></svg>AES-256-GCM</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Envelope Encryption</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>TOTP 2FA</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>Audit Trail</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Next.js 15</span>
+        </div>
+      </div>
+      <div class="right">
+        <div class="cta-group">
+          <a href="https://github.com" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+          <a href="#get-started" class="btn btn-ghost">Get Started</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-value">0</span>
+            <span class="stat-label">Plaintext Leaks</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">∞</span>
+            <span class="stat-label">Rotations</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Audited</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('.banner').classList.add('reduced-motion');
+    }
+  </script>
+</body>
+</html>
