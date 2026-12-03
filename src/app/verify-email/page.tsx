@@ -7,7 +7,7 @@ import { CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { verifyEmail } from '@/actions/auth';
 import { Suspense } from 'react';
 
-export default function VerifyEmailPage() {
+function VerifyEmailPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get('token') || '';
@@ -66,6 +66,13 @@ export default function VerifyEmailPage() {
           </div>
         </main>
       </div>
+    </Suspense>
+  );
+}
+export default function VerifyEmailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#05070B]" />}>
+      <VerifyEmailPageContent />
     </Suspense>
   );
 }

@@ -7,7 +7,7 @@ import { ShieldAlert, Mail, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Suspense } from 'react';
 
-export default function LockoutPage() {
+function LockoutPageContent() {
   const searchParams = useSearchParams();
   const identifier = searchParams.get('email') || '';
   const ip = searchParams.get('ip') || '';
@@ -124,6 +124,13 @@ export default function LockoutPage() {
           {content}
         </main>
       </div>
+    </Suspense>
+  );
+}
+export default function LockoutPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#05070B]" />}>
+      <LockoutPageContent />
     </Suspense>
   );
 }

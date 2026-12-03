@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Suspense } from 'react';
 
-export default function ResetPasswordPage() {
+function ResetPasswordPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get('token') || '';
@@ -132,6 +132,13 @@ export default function ResetPasswordPage() {
           </div>
         </main>
       </div>
+    </Suspense>
+  );
+}
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#05070B]" />}>
+      <ResetPasswordPageContent />
     </Suspense>
   );
 }

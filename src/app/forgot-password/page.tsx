@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Suspense } from 'react';
 
-export default function ForgotPasswordPage() {
+function ForgotPasswordPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('callbackUrl') || '/login';
@@ -131,6 +131,13 @@ export default function ForgotPasswordPage() {
           )}
         </main>
       </div>
+    </Suspense>
+  );
+}
+export default function ForgotPasswordPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#05070B]" />}>
+      <ForgotPasswordPageContent />
     </Suspense>
   );
 }
