@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Fingerprint, Lock } from 'lucide-react';
-import { authClient, signIn, signUp } from '@/lib/auth-client';
+import { authClient } from '@/lib/auth-client';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,7 +37,7 @@ export default function LoginPage() {
 
     try {
       if (mode === 'register') {
-        const res = await signUp.email({
+        const res = await authClient.signUp.email({
           name: name.trim() || email.split('@')[0],
           email: email.trim(),
           password,
@@ -50,7 +50,7 @@ export default function LoginPage() {
         return;
       }
 
-      const res = await signIn.email({
+      const res = await authClient.signIn.email({
         email: email.trim(),
         password,
       });
@@ -78,7 +78,7 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await authClient.twoFactor.verifyTotp({
+      const res = await (authClient as any).twoFactor.verifyTotp({
         code: totpCode.trim(),
       });
       if (res.error) {

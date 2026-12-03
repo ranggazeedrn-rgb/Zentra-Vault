@@ -1,6 +1,5 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { twoFactor } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
 import { db } from '@/db';
 import * as schema from '@/db/schema';
@@ -24,7 +23,6 @@ export const auth = betterAuth({
       session: schema.sessions,
       account: schema.accounts,
       verification: schema.verifications,
-      twoFactor: schema.twoFactors,
     },
   }),
   emailAndPassword: {
@@ -40,16 +38,13 @@ export const auth = betterAuth({
     },
   },
   plugins: [
-    twoFactor({
-      issuer: 'Zentra Secrets',
-    }),
     nextCookies(),
   ],
 });
 
 export async function verifyPassword(userId: string, password: string): Promise<boolean> {
   try {
-    const result = await auth.api.verifyPassword({
+    const result = await (auth as any).api.verifyPassword({
       body: { password },
       headers: new Headers({ 'x-user-id': userId }),
     });

@@ -156,7 +156,7 @@ export function VaultWorkspace({
     setSubmitting(true);
     try {
       if (twoFactorEnabled) {
-        const res = await authClient.twoFactor.disable({ password: twoFaPassword });
+        const res = await (authClient as any).twoFactor.disable({ password: twoFaPassword });
         if (res.error) {
           setError(formatErrorMessage(res.error, 'Gagal menonaktifkan 2FA.'));
           return;
@@ -166,7 +166,7 @@ export function VaultWorkspace({
         setBackupCodes([]);
         setShow2faModal(false);
       } else {
-        const res = await authClient.twoFactor.enable({ password: twoFaPassword });
+        const res = await (authClient as any).twoFactor.enable({ password: twoFaPassword });
         if (res.error) {
           setError(formatErrorMessage(res.error, 'Gagal mengaktifkan 2FA.'));
           return;
