@@ -24,3 +24,6 @@ npm-debug.log*
 
 # TypeScript
 *.tsbuildinfo
+/*.html
+/ZENTRA.jpg
+/table-db.jpg
