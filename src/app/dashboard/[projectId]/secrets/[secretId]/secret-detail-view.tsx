@@ -225,7 +225,7 @@ export default function SecretDetailView({ projectId, secret, initialLogs }: Sec
         >
           <Link href="/" className="flex items-center gap-2.5">
             <svg className="h-6 w-6 flex-shrink-0" aria-hidden="true">
-              <use href="#zentra-wave" />
+              <img src="/logo/symbol.svg" alt="" width="24" height="24" className="flex-shrink-0" />
             </svg>
             <span className="text-sm font-semibold tracking-tight">Zentra Vault</span>
           </Link>

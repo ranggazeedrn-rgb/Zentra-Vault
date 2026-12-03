@@ -4,13 +4,14 @@
   "description": "Brankas API Key & Secrets terenkripsi AES-256-GCM",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "background_color": "#05070B",
+  "theme_color": "#05070B",
   "icons": [
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

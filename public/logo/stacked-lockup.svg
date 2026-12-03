@@ -1,13 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Zentra Vault - Stacked Lockup -->
-<!-- Symbol atas, wordmark bawah. viewBox 280x256 (diperlebar untuk mencegah overflow). -->
-<!-- PERINGATAN: <text> untuk presentasi; produksi perlu path outline. -->
-<svg viewBox="0 0 280 256" width="280" height="256" xmlns="http://www.w3.org/2000/svg">
-  <title>Zentra Vault - Stacked Lockup</title>
-  <g transform="translate(40, 40)">
-    <path d="M 24 128 C 64 64 104 64 128 96" fill="none" stroke="#4374E0" stroke-width="28" stroke-linecap="round"/>
-    <path d="M 144 160 C 184 192 224 192 232 128" fill="none" stroke="#4374E0" stroke-width="28" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 320" width="512" height="320">
+  <title>Zentra Vault — Stacked Lockup</title>
+  <g transform="translate(176, 36) scale(0.625)">
+  <path fill="#4374E0" d="M 42.05 34 L 213.95 34 L 213.95 66.00 L 213.95 66.00 L 161.99 156.00 L 125.04 156.00 L 177.00 66.00 L 42.05 66.00 Z"/>
+  <path fill="#4374E0" d="M 213.95 222 L 42.05 222 L 42.05 190.00 L 42.05 190.00 L 94.01 100.00 L 130.96 100.00 L 79.00 190.00 L 213.95 190.00 Z"/>
   </g>
-  <text x="140" y="196" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#4374E0" text-anchor="middle" letter-spacing="0.02em">Zentra Vault</text>
-  <text x="140" y="226" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8F98AA" text-anchor="middle" letter-spacing="0.06em">API Key Manager</text>
+  <g transform="translate(64.9, 228) scale(0.42)">
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 68 0 L 68 14.0 L 20 86 L 68 86 L 68 100 L 0 100 L 0 86 L 48 14.0 L 0 14.0 Z" transform="translate(0.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 60 0 L 60 14.0 L 14.0 14.0 L 14.0 43 L 52 43 L 52 57.0 L 14.0 57.0 L 14.0 86.0 L 60 86.0 L 60 100 L 0 100 Z" transform="translate(82.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 100 L 0 0 L 14.0 0 L 56.0 74 L 56.0 0 L 70 0 L 70 100 L 56.0 100 L 14.0 26 L 14.0 100 Z" transform="translate(156.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 68 0 L 68 14.0 L 41.0 14.0 L 41.0 100 L 27.0 100 L 27.0 14.0 L 0 14.0 Z" transform="translate(240.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 42 0 A 26 26 0 0 1 68 26 L 68 32 A 26 26 0 0 1 48 57 L 69 100 L 53 100 L 34 58 L 14.0 58 L 14.0 100 L 0 100 Z M 14.0 14.0 L 14.0 44 L 40 44 A 13 13 0 0 0 53 31 L 53 27 A 13 13 0 0 0 40 14.0 Z" transform="translate(322.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 28 0 L 44 0 L 72 100 L 57 100 L 50 74 L 22 74 L 15 100 L 0 100 Z M 36 18 L 25 60 L 47 60 Z" transform="translate(404.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 16 0 L 36 78 L 56 0 L 72 0 L 44 100 L 28 100 Z" transform="translate(518.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 28 0 L 44 0 L 72 100 L 57 100 L 50 74 L 22 74 L 15 100 L 0 100 Z M 36 18 L 25 60 L 47 60 Z" transform="translate(604.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 14.0 0 L 14.0 66 A 20 20 0 0 0 54.0 66 L 54.0 0 L 68 0 L 68 66 A 34 34 0 0 1 0 66 Z" transform="translate(690.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 14.0 0 L 14.0 86.0 L 56 86.0 L 56 100 L 0 100 Z" transform="translate(772.0, 0)"/>
+    <path fill="#0F172A" fill-rule="evenodd" d="M 0 0 L 68 0 L 68 14.0 L 41.0 14.0 L 41.0 100 L 27.0 100 L 27.0 14.0 L 0 14.0 Z" transform="translate(842.0, 0)"/>
+  </g>
 </svg>

@@ -296,7 +296,7 @@ INVALID-KEY=invalid-key-name
       <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
         <nav id="nav" className="nav-pill flex h-12 w-full max-w-5xl items-center justify-between gap-3 rounded-full pl-4 pr-1.5">
           <Link href="/" className="flex items-center gap-2.5">
-            <svg className="h-6 w-6 flex-shrink-0" aria-hidden="true"><use href="#zentra-wave" /></svg>
+            <img src="/logo/symbol.svg" alt="" width="24" height="24" className="flex-shrink-0" />
             <span className="text-sm font-semibold tracking-tight">Zentra Vault</span>
           </Link>
           <div className="flex items-center gap-2">

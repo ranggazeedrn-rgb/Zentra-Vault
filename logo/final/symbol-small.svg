@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Zentra Vault - Symbol Small-Size Cut (16px-optimized) -->
-<!-- Stroke diperkecil sedikit agar tidak pecah di ukuran kecil. -->
-<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
-  <title>Zentra Vault - Broken Wave Pulse (Small)</title>
-  <path d="M 32 128 C 64 64 104 64 128 96" fill="none" stroke="#4374E0" stroke-width="24" stroke-linecap="round"/>
-  <path d="M 144 160 C 184 192 224 192 232 128" fill="none" stroke="#4374E0" stroke-width="24" stroke-linecap="round"/>
-</svg>

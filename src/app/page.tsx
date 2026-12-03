@@ -83,7 +83,13 @@ function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
       <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
         <nav className="nav-pill flex h-12 w-full max-w-xl items-center justify-between gap-3 rounded-full pl-4 pr-1.5">
           <Link href="/" className="flex items-center gap-2.5">
-            <svg className="h-6 w-6 flex-shrink-0" aria-hidden="true"><use href="#zentra-wave" /></svg>
+            <img
+              src="/logo/symbol.svg"
+              alt=""
+              width="24"
+              height="24"
+              className="flex-shrink-0"
+            />
             <span className="text-sm font-semibold tracking-tight">Zentra Vault</span>
           </Link>
 
@@ -222,7 +228,13 @@ function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
       <footer className="relative z-10 border-t border-white/[0.08]">
         <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-3 px-5 py-8 text-xs text-slate-400 sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
-            <svg className="h-[18px] w-[18px]" aria-hidden="true"><use href="#zentra-wave" /></svg>
+            <img
+              src="/logo/symbol.svg"
+              alt=""
+              width="18"
+              height="18"
+              className="flex-shrink-0"
+            />
             <span>© 2026 Zentra Vault</span>
           </div>
           <div className="flex items-center gap-4">

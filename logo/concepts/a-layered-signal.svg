@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Zentra Vault - Concept A: Layered Signal (modern minimalist - revised) -->
-<!-- Idea: tiga gelombang rata dengan tebakan bervariasi, lebih dalam dan memenuhi kanvas. -->
-<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
-  <title>Zentra Vault - Layered Signal</title>
-  <path d="M 24 192 Q 128 68 232 192" fill="none" stroke="#4374E0" stroke-width="20" stroke-linecap="round"/>
-  <path d="M 48 176 Q 128 88 208 176" fill="none" stroke="#4374E0" stroke-width="16" stroke-linecap="round"/>
-  <path d="M 72 160 Q 128 112 184 160" fill="none" stroke="#4374E0" stroke-width="12" stroke-linecap="round"/>
-</svg>
