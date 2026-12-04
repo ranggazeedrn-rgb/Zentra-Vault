@@ -33,6 +33,12 @@
 
 ## 🎯 Overview
 
+<p align="center">
+  <img alt="Design System" src="https://img.shields.io/badge/Obsidian-%2305070B?style=flat-square">
+  <img alt="Cobalt" src="https://img.shields.io/badge/Cobalt-%234374E0?style=flat-square">
+  <img alt="Periwinkle" src="https://img.shields.io/badge/Periwinkle-%238CB5F8?style=flat-square">
+</p>
+
 | | |
 |---|---|
 | **Purpose** | Centralized, encrypted vault for API keys & secrets across projects & environments |
@@ -41,13 +47,14 @@
 | **Audit** | Every create/reveal/update/delete/export logged with user, timestamp, context |
 | **Stack** | Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Drizzle ORM · PostgreSQL |
 
-> **🎨 Design System:** Obsidian `#05070B` base · Cobalt `#4374E0` primary · Periwinkle `#8CB5F8` accents · Schibsted Grotesk + IBM Plex Mono
+> **🎨 Design System:** Obsidian `#05070B` base · Cobalt `#4374E0` primary · Periwinkle `#8CB5F8` accents · Plus Jakarta Sans + JetBrains Mono
 
 ---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - **Node.js** 18+
 - **PostgreSQL** (local or managed)
 - **`MASTER_ENCRYPTION_KEY`** — 32 bytes (64 hex chars or 44 base64 chars)
@@ -79,7 +86,7 @@ npm run dev
 ### Available Scripts
 
 | Command | Description |
-|---------|-------------|
+|---|---|
 | `npm run dev` | Development server (port 3000) |
 | `npm run build` | Production build |
 | `npm run start` | Production server |
@@ -95,18 +102,23 @@ npm run dev
 ## ✨ Features
 
 ### 🔐 Security First
-- **Envelope Encryption** — AES-256-GCM per-secret DEK, wrapped by master key
-- **Zero Plaintext to Client** — Metadata only until explicit reveal/export
-- **TOTP 2FA + Passkeys** — Built-in authenticator support, WebAuthn ready
-- **Full Audit Trail** — Every sensitive action logged with context
+
+| Feature | Detail |
+|---|---|
+| Envelope Encryption | AES-256-GCM per-secret DEK, wrapped by master key |
+| Zero Plaintext to Client | Metadata only until explicit reveal/export |
+| TOTP 2FA + Passkeys | Built-in authenticator support, WebAuthn ready |
+| Full Audit Trail | Every sensitive action logged with context |
 
 ### 🏗️ Project & Environment Management
+
 - Projects scoped per user with unique slugs
 - Three environments: `development` · `staging` · `production`
 - Secrets unique per `projectId + environment + keyName`
 - Clone, compare, and promote environments in one click
 
 ### 🔄 Advanced Workflows
+
 - **Import `.env`** with diff preview before apply
 - **Versioning & Rollback** per secret
 - **Expiring Share Links** — view-limited, revocable, audited
@@ -116,6 +128,7 @@ npm run dev
 - **Encrypted Backup/Restore** — portable vault snapshots
 
 ### ⌨️ Developer Experience
+
 - **Command Palette** — keyboard-first navigation (`⌘K`)
 - **Real-time Search & Filter** across projects/secrets
 - **Copy-to-Clipboard** with timed reveal countdown
@@ -136,8 +149,9 @@ python3 -m http.server 8080
 > ⚠️ **Note:** Previews are design explorations — interactions are local demos, not connected to database, auth, or encryption.
 
 ### Account & Sign-in (16 pages)
+
 | Page | Description |
-|------|-------------|
+|---|---|
 | [Landing](landing-preview.html) | Hero, vault panel, security row |
 | [Sign In](login-preview.html) | Email, password, 2FA challenge |
 | [Forgot Password](forgot-password-preview.html) | Single-use reset link |
@@ -156,8 +170,9 @@ python3 -m http.server 8080
 | [Delete Account](delete-account-preview.html) | Grace period + data export |
 
 ### Workspace (16 pages)
+
 | Page | Description |
-|------|-------------|
+|---|---|
 | [Dashboard](dashboard-preview.html) | Projects, secrets, audit, rotation, health |
 | [Secret Detail](secret-detail-preview.html) | Versions, rollback, step-up reveal, rotation |
 | [Access Log](secret-access-log-preview.html) | Who revealed this key |
@@ -176,7 +191,8 @@ python3 -m http.server 8080
 | [Onboarding](onboarding-preview.html) | Checklist & docs |
 
 ### Design System (Preview)
-- **Typography:** Schibsted Grotesk (UI) + IBM Plex Mono (keys/values)
+
+- **Typography:** Plus Jakarta Sans (UI) + JetBrains Mono (keys/values)
 - **Colors:** Obsidian `#05070B` · Panel `#0A0D14` · Cobalt `#4374E0` · Periwinkle `#8CB5F8`
 - **Surfaces:** Translucent pill nav · Inset panels with `white/10` borders · No nested cards
 - **Background:** Vault-arc rings · Dotted dial · Breathing auroras · Canvas dust + constellations · Slow radar sweep · Vignette + film grain
@@ -198,6 +214,7 @@ Visual identity built around **Atmospheric Cobalt** on **Obsidian** dark surface
 | Muted Text | `#8F98AA` | Secondary copy, descriptions |
 
 ### Logo Assets
+
 ```
 public/
 ├── logo/
@@ -231,7 +248,7 @@ cd legacy && python3 -m http.server 8081
 ```
 
 | Platform | Install Method |
-|----------|----------------|
+|---|---|
 | Android (Chrome) | Menu ⋮ → *Add to Home Screen* |
 | Desktop (Chrome/Edge) | Install icon in address bar |
 

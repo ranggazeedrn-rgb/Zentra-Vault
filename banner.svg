@@ -1,183 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Zentra Vault — Twitter/X Header Banner (1500x500) -->
+<!-- Zentra Vault — Improved Banner (1500x500) -->
+<!-- Style: Minimalist + Atmospheric — clean, informative, matches web app UI -->
 <svg width="1500" height="500" viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05070B"/>
-      <stop offset="50%" stop-color="#0A0D14"/>
-      <stop offset="100%" stop-color="#05070B"/>
+    <!-- Background: deep obsidian -->
+    <rect id="bg" width="1500" height="500" fill="#05070B"/>
+
+    <!-- Subtle atmospheric dome (top-center) -->
+    <radialGradient id="dome" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#4374E0" stop-opacity="0.08"/>
+      <stop offset="40%" stop-color="#1E3A8A" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+
+    <!-- Right-side vault ring accent -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4374E0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#8CB5F8" stop-opacity="0.05"/>
     </linearGradient>
-    <radialGradient id="aurora1" cx="20%" cy="20%" r="50%" fx="20%" fy="20%">
-      <stop offset="0%" stop-color="#2F6BF0" stop-opacity="0.5"/>
-      <stop offset="40%" stop-color="#4374E0" stop-opacity="0.3"/>
-      <stop offset="70%" stop-color="#4374E0" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="transparent"/>
-    </radialGradient>
-    <radialGradient id="aurora2" cx="80%" cy="80%" r="45%" fx="80%" fy="80%">
-      <stop offset="0%" stop-color="#8CB5F8" stop-opacity="0.4"/>
-      <stop offset="50%" stop-color="#4374E0" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="transparent"/>
-    </radialGradient>
-    <radialGradient id="aurora3" cx="50%" cy="50%" r="30%" fx="50%" fy="50%">
-      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.3"/>
-      <stop offset="60%" stop-color="#0F172A" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="transparent"/>
-    </radialGradient>
-    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#8CB5F8"/>
-      <stop offset="100%" stop-color="#4374E0"/>
-    </linearGradient>
+
+    <!-- Headline gradient: Cobalt -> Periwinkle -->
     <linearGradient id="headlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#4374E0"/>
       <stop offset="100%" stop-color="#8CB5F8"/>
     </linearGradient>
-    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+
+    <!-- CTA pill gradient -->
+    <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#2F6BF0"/>
       <stop offset="100%" stop-color="#4374E0"/>
     </linearGradient>
+
+    <!-- Soft glow -->
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch" result="noise"/>
-      <feBlend in="SourceGraphic" in2="noise" mode="multiply"/>
-    </filter>
-    <!-- Symbol paths -->
+
+    <!-- Double-Rail Z symbol -->
     <path id="symbolTop" d="M 44 34 L 214 34 L 214 66 L 162.04 156 L 125.04 156 L 177 66 L 44 66 Z" fill="#4374E0"/>
     <path id="symbolBottom" d="M 212 222 L 42 222 L 42 190 L 93.96 100 L 130.96 100 L 79 190 L 212 190 Z" fill="#2F6BF0"/>
   </defs>
 
   <!-- Background -->
-  <rect width="1500" height="500" fill="url(#bgGrad)"/>
+  <use href="#bg"/>
 
-  <!-- Aurora layers -->
-  <ellipse cx="150" cy="-50" rx="500" ry="500" fill="url(#aurora1)" filter="url(#glow)"/>
-  <ellipse cx="1400" cy="550" rx="400" ry="400" fill="url(#aurora2)" filter="url(#glow)"/>
-  <ellipse cx="750" cy="250" rx="300" ry="300" fill="url(#aurora3)" filter="url(#glow)"/>
+  <!-- Atmospheric dome -->
+  <ellipse cx="750" cy="-120" rx="950" ry="520" fill="url(#dome)"/>
 
-  <!-- Vault ring -->
-  <circle cx="750" cy="250" r="180" fill="none" stroke="#4374E0" stroke-width="1" stroke-opacity="0.15" filter="url(#softGlow)"/>
-  <circle cx="750" cy="250" r="140" fill="none" stroke="#8CB5F8" stroke-width="1" stroke-opacity="0.08"/>
+  <!-- Subtle vault ring (right side) -->
+  <circle cx="1300" cy="320" r="110" fill="none" stroke="url(#ringGrad)" stroke-width="1"/>
 
-  <!-- Scan line overlay -->
-  <rect x="0" y="0" width="1500" height="500" fill="url(#scanGrad)" opacity="0.08"/>
-  <defs>
-    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="transparent"/>
-      <stop offset="50%" stop-color="#4374E0"/>
-      <stop offset="100%" stop-color="transparent"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Vignette -->
-  <ellipse cx="750" cy="250" rx="800" ry="300" fill="url(#vignetteGrad)"/>
-  <defs>
-    <radialGradient id="vignetteGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="40%" stop-color="transparent"/>
-      <stop offset="100%" stop-color="#05070B" stop-opacity="0.8"/>
-    </radialGradient>
-  </defs>
-
-  <!-- Noise overlay (subtle) -->
-  <rect width="1500" height="500" fill="#000" opacity="0.02" filter="url(#noise)"/>
-
-  <!-- Content -->
-  <g font-family="Schibsted Grotesk, system-ui, sans-serif">
-    <!-- Left content -->
-    <g transform="translate(80, 0)">
-      <!-- Logo group -->
-      <g transform="translate(0, 160)">
-        <!-- Symbol (scaled to 64x64) -->
-        <g transform="scale(0.25)">
-          <use href="#symbolTop"/>
-          <use href="#symbolBottom"/>
-        </g>
-        <!-- Brand name -->
-        <text x="80" y="20" font-size="36" font-weight="700" fill="url(#textGrad)" letter-spacing="-0.72">Zentra Vault</text>
-        <text x="80" y="50" font-size="16" font-weight="400" fill="#94A3B8" letter-spacing="0.32">API KEY &amp; SECRETS MANAGER</text>
+  <!-- Content group -->
+  <g font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
+    
+    <!-- Left: Logo + Headline -->
+    <g transform="translate(90, 110)">
+      
+      <!-- Symbol (64x64) -->
+      <g transform="scale(0.25)">
+        <use href="#symbolTop"/>
+        <use href="#symbolBottom"/>
       </g>
 
+      <!-- Brand name -->
+      <text x="80" y="16" font-size="28" font-weight="700" fill="#FFFFFF" letter-spacing="-0.4">Zentra Vault</text>
+      <text x="80" y="38" font-size="14" font-weight="500" fill="#8F98AA" letter-spacing="0.3">API KEY &amp; SECRETS MANAGER</text>
+
       <!-- Headline -->
-      <g transform="translate(0, 270)">
-        <text x="0" y="0" font-size="56" font-weight="700" fill="#FFFFFF" letter-spacing="-1.68" textLength="640" lengthAdjust="spacingAndGlyphs">Every key in one </text>
-        <text x="0" y="64" font-size="56" font-weight="700" fill="url(#headlineGrad)" letter-spacing="-1.68">quiet vault</text>
+      <g transform="translate(0, 100)">
+        <text x="0" y="0" font-size="50" font-weight="800" fill="#FFFFFF" letter-spacing="-1.1" textLength="600" lengthAdjust="spacingAndGlyphs">Every key in one </text>
+        <text x="0" y="58" font-size="50" font-weight="800" fill="url(#headlineGrad)" letter-spacing="-1.1">quiet vault</text>
       </g>
 
       <!-- Subtext -->
-      <text x="0" y="370" font-size="20" font-weight="400" fill="#94A3B8" width="520">
+      <text x="0" y="160" font-size="17" font-weight="400" fill="#8F98AA" line-height="1.55" max-width="540">
         <tspan x="0" dy="0">Envelope encryption (AES-256-GCM). Per-project, per-environment.</tspan>
-        <tspan x="0" dy="28">Zero plaintext to client. Full audit trail.</tspan>
+        <tspan x="0" dy="25">Zero plaintext to client. Full audit trail.</tspan>
       </text>
 
-      <!-- Badges -->
-      <g transform="translate(0, 430)">
-        <g class="badge" transform="translate(0, 0)">
-          <rect x="0" y="0" width="160" height="36" rx="18" fill="rgba(67,116,224,0.12)" stroke="#4374E0" stroke-opacity="0.4" stroke-width="1"/>
-          <text x="48" y="24" font-family="Space Grotesk, monospace" font-size="13" font-weight="500" fill="#8CB5F8">🔒 AES-256-GCM</text>
-        </g>
-        <g class="badge" transform="translate(170, 0)">
-          <rect x="0" y="0" width="170" height="36" rx="18" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <text x="48" y="24" font-family="Space Grotesk, monospace" font-size="13" font-weight="500" fill="#CBD5E1">🔐 Envelope Encryption</text>
-        </g>
-        <g class="badge" transform="translate(350, 0)">
-          <rect x="0" y="0" width="110" height="36" rx="18" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <text x="40" y="24" font-family="Space Grotesk, monospace" font-size="13" font-weight="500" fill="#CBD5E1">🛡️ TOTP 2FA</text>
-        </g>
-        <g class="badge" transform="translate(470, 0)">
-          <rect x="0" y="0" width="120" height="36" rx="18" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <text x="40" y="24" font-family="Space Grotesk, monospace" font-size="13" font-weight="500" fill="#CBD5E1">📋 Audit Trail</text>
-        </g>
-        <g class="badge" transform="translate(600, 0)">
-          <rect x="0" y="0" width="110" height="36" rx="18" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <text x="40" y="24" font-family="Space Grotesk, monospace" font-size="13" font-weight="500" fill="#CBD5E1">⚡ Next.js 15</text>
-        </g>
+      <!-- Single CTA pill -->
+      <g transform="translate(0, 220)">
+        <rect x="0" y="0" width="200" height="46" rx="23" fill="url(#ctaGrad)" filter="url(#glow)"/>
+        <text x="100" y="30" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.2">View on GitHub ▸</text>
       </g>
     </g>
 
-    <!-- Right content -->
-    <g transform="translate(1100, 160)">
-      <!-- CTA Buttons -->
-      <g transform="translate(0, 0)">
-        <!-- Primary CTA -->
-        <g>
-          <rect x="0" y="0" width="200" height="52" rx="12" fill="url(#btnGrad)" filter="url(#softGlow)"/>
-          <text x="100" y="34" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">View on GitHub ▸</text>
+    <!-- Right: Minimal stats -->
+    <g transform="translate(1080, 130)">
+      <line x1="0" y1="0" x2="340" y2="0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <g transform="translate(0, 22)">
+        <g transform="translate(0, 0)">
+          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="700" fill="#FFFFFF">0</text>
+          <text x="0" y="20" font-size="10" font-weight="600" fill="#64748B" letter-spacing="0.4">PLAINTEXT LEAKS</text>
         </g>
-        <g transform="translate(215, 0)">
-          <rect x="0" y="0" width="150" height="52" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <text x="75" y="34" font-size="16" font-weight="600" fill="#E2E8F0" text-anchor="middle" dominant-baseline="middle">Get Started</text>
+        <g transform="translate(110, 0)">
+          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="700" fill="#FFFFFF">∞</text>
+          <text x="0" y="20" font-size="10" font-weight="600" fill="#64748B" letter-spacing="0.4">ROTATIONS</text>
         </g>
-      </g>
-
-      <!-- Stats -->
-      <g transform="translate(0, 80)">
-        <line x1="0" y1="0" x2="420" y2="0" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-        <g transform="translate(0, 16)">
-          <g transform="translate(0, 0)">
-            <text x="0" y="0" font-family="Space Grotesk, monospace" font-size="28" font-weight="700" fill="#FFFFFF">0</text>
-            <text x="0" y="24" font-size="12" font-weight="400" fill="#64748B" letter-spacing="0.6">PLAINTEXT LEAKS</text>
-          </g>
-          <g transform="translate(140, 0)">
-            <text x="0" y="0" font-family="Space Grotesk, monospace" font-size="28" font-weight="700" fill="#FFFFFF">∞</text>
-            <text x="0" y="24" font-size="12" font-weight="400" fill="#64748B" letter-spacing="0.6">ROTATIONS</text>
-          </g>
-          <g transform="translate(280, 0)">
-            <text x="0" y="0" font-family="Space Grotesk, monospace" font-size="28" font-weight="700" fill="#FFFFFF">100%</text>
-            <text x="0" y="24" font-size="12" font-weight="400" fill="#64748B" letter-spacing="0.6">AUDITED</text>
-          </g>
+        <g transform="translate(220, 0)">
+          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="700" fill="#FFFFFF">100%</text>
+          <text x="0" y="20" font-size="10" font-weight="600" fill="#64748B" letter-spacing="0.4">AUDITED</text>
         </g>
       </g>
     </g>
