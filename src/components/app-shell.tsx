@@ -1,17 +1,12 @@
 'use client';
 
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { GlobalNavbar } from '@/components/global-navbar';
 import CommandPalette from '@/components/command-palette';
 
-// AppShell: Wrapper yang menyematkan GlobalNavbar dan CommandPalette ke seluruh halaman
-export default function AppShell({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function AppShellContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -29,20 +24,30 @@ export default function AppShell({
     }
   }, [pathname]);
 
+  return null;
+}
+
+export default function AppShell({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <div className="relative z-10">
-      {/* Global Navbar - sticky top */}
-      <GlobalNavbar />
+    <Suspense fallback={null}>
+      <div className="relative z-10">
+        {/* Global Navbar - sticky top */}
+        <GlobalNavbar />
 
-      {/* Children - halaman utama */}
-      <main className="pt-16">
-        {children}
-      </main>
+        {/* Children - halaman utama */}
+        <main className="pt-16">
+          {children}
+        </main>
 
-      {/* Command Palette - muncul di dashboard pages */}
-      {pathname.startsWith('/dashboard') && (
-        <CommandPalette />
-      )}
-    </div>
+        {/* Command Palette - muncul di dashboard pages */}
+        {pathname.startsWith('/dashboard') && (
+          <CommandPalette />
+        )}
+      </div>
+    </Suspense>
   );
 }

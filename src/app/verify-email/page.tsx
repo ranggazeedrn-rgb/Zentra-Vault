@@ -71,7 +71,7 @@ function VerifyEmailPageContent() {
 }
 export default function VerifyEmailPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#05070B]" />}>
+    <Suspense fallback={<div className="p-6 text-center text-sm text-slate-400">Loading...</div>}>
       <VerifyEmailPageContent />
     </Suspense>
   );
