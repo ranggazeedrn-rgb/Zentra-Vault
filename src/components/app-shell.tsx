@@ -30,7 +30,7 @@ export default function AppShell({
       <GlobalNavbar />
 
       {/* Children - halaman utama */}
-      <main className="pt-16">
+      <main className="pt-8">
         {children}
       </main>
 
