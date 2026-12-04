@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import CommandPalette from '@/components/command-palette';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, Shield, LogOut, Search, User, Settings, Mail, Lock, Key, Monitor, Moon, Sun, Mail as MailIcon, AlertCircle, Folder, FolderPlus, History, Eye, EyeOff, Check, Copy, Download, Upload, GitCompare, ChevronRight, X as XIcon, Settings as SettingsIcon, Shield as ShieldIcon, Users, KeyRound, LockKeyhole, LockOpen, RefreshCw, LogOut as LogOutIcon, Menu as MenuIcon } from 'lucide-react';
+import { Menu, X, Shield, LogOut, Search, User, Settings, Mail, Lock, Key, Monitor, Moon, Sun, Mail as MailIcon, AlertCircle, Folder, FolderPlus, History, Eye, EyeOff, Check, Copy, Download, Upload, GitCompare, ChevronRight, X as XIcon, Settings as SettingsIcon, Shield as ShieldIcon, Users, KeyRound, LockKeyhole, LockOpen, Link2, Terminal, LogOut as LogOutIcon, Menu as MenuIcon } from 'lucide-react';
 
-import { useToast } from '@/components/ui/toast';
 import { getProjects } from '@/actions/projects';
+
+// useToast removed — state notifikasi dikelola secara lokal jika diperlukan
 
 interface NavItem {
   title: string;
@@ -81,8 +83,8 @@ export function GlobalNavbar() {
     { title: 'Change Password', href: '/change-password', description: '', icon: <Lock />, section: 'account' },
     { title: 'Active Sessions', href: '/sessions', description: '', icon: <Monitor />, section: 'account' },
     { title: 'Login History', href: '/login-history', description: '', icon: <History />, section: 'account' },
-    { title: 'Passkeys', href: '/passkeys', description: '', icon: <Passkey />, section: 'account' },
-    { title: 'Recovery Codes', href: '/recovery-codes', description: '', icon: <Lock2 />, section: 'account' },
+    { title: 'Passkeys', href: '/passkeys', description: '', icon: <KeyRound />, section: 'account' },
+    { title: 'Recovery Codes', href: '/recovery-codes', description: '', icon: <LockKeyhole />, section: 'account' },
     { title: 'Two-Factor Reset', href: '/two-factor-reset', description: '', icon: <LockOpen />, section: 'account' },
     { title: 'Security Alerts', href: '/security-alerts', description: '', icon: <AlertCircle />, section: 'account' },
     { title: 'Notification Preferences', href: '/notification-preferences', description: '', icon: <Moon />, section: 'account' },
@@ -187,7 +189,7 @@ export function GlobalNavbar() {
       {mobileMenuOpen && (
         <div
           className="fixed inset-y-0 right-0 w-80 max-w-sm z-50 bg-black/80 backdrop-blur-xl transform translate-x-full transition-transform duration-300 ease-out overflow-y-auto"
-          aria-modal="dialog"
+          role="dialog" aria-modal={true}
           aria-label="Menu drawer"
         >
           <div className="h-16 border-b border-white/10 flex items-center px-4">
@@ -205,7 +207,7 @@ export function GlobalNavbar() {
             {navItems.map((item, index) => (
               <Link
                 key={index}
-                to={item.href.replace('${projectId}', currentProjectId || '')}
+                href={item.href.replace('${projectId}', currentProjectId || '')}
                 className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                   pathname === item.href.replace('${projectId}', currentProjectId || '') 
                     ? 'bg-white/5 text-white' 
