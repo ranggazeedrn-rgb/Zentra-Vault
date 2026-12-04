@@ -489,10 +489,7 @@ export function VaultWorkspace({
                 {secrets.map((secret) => (
                   <div
                     key={secret.id}
-                    className`
-                      rounded-md bg-[#05070B]/50 border border-white/10 p-4 hover:border-white/20 transition-colors
-                      cursor-pointer
-                    `
+                    className="rounded-md bg-[#05070B]/50 border border-white/10 p-4 hover:border-white/20 transition-colors cursor-pointer"
                   >
                     <div className="flex items-baseline justify-between">
                       <span className="text-sm text-white/60 font-mono">

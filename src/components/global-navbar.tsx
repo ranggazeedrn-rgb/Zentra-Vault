@@ -117,7 +117,7 @@ export function GlobalNavbar() {
               >
                 <Menu className="h-4 w-4" />
               </button>
-            }}
+            )}
             <Link
               href={isAuthSection ? "/" : "/dashboard"}
               className="flex items-center gap-2.5 transition-colors hover:text-[#8CB5F8]"
