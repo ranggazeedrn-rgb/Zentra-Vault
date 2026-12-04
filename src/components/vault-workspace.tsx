@@ -553,11 +553,11 @@ export function VaultWorkspace({
                 {secrets.length === 0 && (
                   <div className="panel px-4 py-8 text-center">
                     <p className="text-sm text-slate-200">
-                      No secrets yet.{' "}
+                      No secrets yet.{' '}
                       <a
                         href="#"
                         onClick={() => setShowCreateProject?.(true)}
-                        className="text-[#8CB5F8] hover underline"
+                        className="text-[#8CB5F8] hover:underline"
                       >
                         Add your first secret
                       </a>
