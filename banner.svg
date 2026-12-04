@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Zentra Vault — Refined Banner (1500x500) -->
-<!-- Improved from original: cleaner spacing, better contrast, refined badges -->
+<!-- Layout matches banner.png: logo left, headline, badges, right-side CTA + stats -->
 <svg width="1500" height="500" viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Background -->
     <rect id="bg" width="1500" height="500" fill="#05070B"/>
 
-    <!-- Subtle vault rings (kept from original, refined opacity) -->
+    <!-- Subtle vault rings background (refined from original) -->
     <radialGradient id="rings" cx="62%" cy="48%" r="45%">
-      <stop offset="0%" stop-color="#4374E0" stop-opacity="0.12"/>
-      <stop offset="42%" stop-color="#4374E0" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#4374E0" stop-opacity="0.10"/>
+      <stop offset="44%" stop-color="#4374E0" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="transparent"/>
     </radialGradient>
 
@@ -49,13 +49,13 @@
   <circle cx="930" cy="240" r="260" fill="none" stroke="url(#rings)" stroke-width="2"/>
 
   <!-- Soft atmospheric glow -->
-  <ellipse cx="-50" cy="-150" rx="500" ry="500" fill="#4374E0" fill-opacity="0.08" filter="url(#glow)"/>
+  <ellipse cx="-50" cy="-150" rx="500" ry="500" fill="#4374E0" fill-opacity="0.09" filter="url(#glow)"/>
 
   <!-- Content group -->
   <g font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
     
     <!-- Left: Logo + Headline -->
-    <g transform="translate(90, 110)">
+    <g transform="translate(90, 105)">
       
       <!-- Symbol (56x56) -->
       <g transform="scale(0.26)">
@@ -74,13 +74,13 @@
       </g>
 
       <!-- Subtext -->
-      <text x="0" y="162" font-size="18" font-weight="400" fill="#CBD5E1" line-height="1.5" max-width="640">
+      <text x="0" y="162" font-size="18" font-weight="400" fill="#CBD5E1" line-height="1.5" max-width="620">
         <tspan x="0" dy="0">Envelope encryption (AES-256-GCM). Per-project, per-environment.</tspan>
         <tspan x="0" dy="26">Zero plaintext to client. Full audit trail.</tspan>
       </text>
 
       <!-- Badges row -->
-      <g transform="translate(0, 220)">
+      <g transform="translate(0, 216)">
         <!-- AES-256-GCM (primary) -->
         <g>
           <use href="#badgePill" fill="rgba(67,116,224,0.10)" stroke="rgba(67,116,224,0.45)" stroke-width="1"/>
@@ -115,7 +115,7 @@
     </g>
 
     <!-- Right: CTA + Stats -->
-    <g transform="translate(1100, 110)">
+    <g transform="translate(1100, 105)">
       
       <!-- CTA Primary -->
       <g>
