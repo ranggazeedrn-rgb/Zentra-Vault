@@ -1,23 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Zentra Vault — Improved Banner (1500x500) -->
-<!-- Style: Minimalist + Atmospheric — clean, informative, matches web app UI -->
+<!-- Zentra Vault — Refined Banner (1500x500) -->
+<!-- Improved from original: cleaner spacing, better contrast, refined badges -->
 <svg width="1500" height="500" viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Background: deep obsidian -->
+    <!-- Background -->
     <rect id="bg" width="1500" height="500" fill="#05070B"/>
 
-    <!-- Subtle atmospheric dome (top-center) -->
-    <radialGradient id="dome" cx="50%" cy="0%" r="75%">
-      <stop offset="0%" stop-color="#4374E0" stop-opacity="0.08"/>
-      <stop offset="40%" stop-color="#1E3A8A" stop-opacity="0.04"/>
+    <!-- Subtle vault rings (kept from original, refined opacity) -->
+    <radialGradient id="rings" cx="62%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#4374E0" stop-opacity="0.12"/>
+      <stop offset="42%" stop-color="#4374E0" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="transparent"/>
     </radialGradient>
-
-    <!-- Right-side vault ring accent -->
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4374E0" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#8CB5F8" stop-opacity="0.05"/>
-    </linearGradient>
 
     <!-- Headline gradient: Cobalt -> Periwinkle -->
     <linearGradient id="headlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -25,7 +19,7 @@
       <stop offset="100%" stop-color="#8CB5F8"/>
     </linearGradient>
 
-    <!-- CTA pill gradient -->
+    <!-- CTA primary gradient -->
     <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#2F6BF0"/>
       <stop offset="100%" stop-color="#4374E0"/>
@@ -33,7 +27,7 @@
 
     <!-- Soft glow -->
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feGaussianBlur stdDeviation="14" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -43,16 +37,19 @@
     <!-- Double-Rail Z symbol -->
     <path id="symbolTop" d="M 44 34 L 214 34 L 214 66 L 162.04 156 L 125.04 156 L 177 66 L 44 66 Z" fill="#4374E0"/>
     <path id="symbolBottom" d="M 212 222 L 42 222 L 42 190 L 93.96 100 L 130.96 100 L 79 190 L 212 190 Z" fill="#2F6BF0"/>
+
+    <!-- Badge pill shape -->
+    <path id="badgePill" d="M 0 8 A 8 8 0 0 1 8 0 H 120 A 8 8 0 0 1 128 8 V 24 A 8 8 0 0 1 120 32 H 8 A 8 8 0 0 1 0 24 Z"/>
   </defs>
 
   <!-- Background -->
   <use href="#bg"/>
 
-  <!-- Atmospheric dome -->
-  <ellipse cx="750" cy="-120" rx="950" ry="520" fill="url(#dome)"/>
+  <!-- Vault rings (top-left area, subtle) -->
+  <circle cx="930" cy="240" r="260" fill="none" stroke="url(#rings)" stroke-width="2"/>
 
-  <!-- Subtle vault ring (right side) -->
-  <circle cx="1300" cy="320" r="110" fill="none" stroke="url(#ringGrad)" stroke-width="1"/>
+  <!-- Soft atmospheric glow -->
+  <ellipse cx="-50" cy="-150" rx="500" ry="500" fill="#4374E0" fill-opacity="0.08" filter="url(#glow)"/>
 
   <!-- Content group -->
   <g font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
@@ -60,52 +57,101 @@
     <!-- Left: Logo + Headline -->
     <g transform="translate(90, 110)">
       
-      <!-- Symbol (64x64) -->
-      <g transform="scale(0.25)">
+      <!-- Symbol (56x56) -->
+      <g transform="scale(0.26)">
         <use href="#symbolTop"/>
         <use href="#symbolBottom"/>
       </g>
 
       <!-- Brand name -->
-      <text x="80" y="16" font-size="28" font-weight="700" fill="#FFFFFF" letter-spacing="-0.4">Zentra Vault</text>
-      <text x="80" y="38" font-size="14" font-weight="500" fill="#8F98AA" letter-spacing="0.3">API KEY &amp; SECRETS MANAGER</text>
+      <text x="75" y="16" font-size="27" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">Zentra Vault</text>
+      <text x="75" y="36" font-size="14" font-weight="500" fill="#8F98AA" letter-spacing="0.3">API KEY &amp; SECRETS MANAGER</text>
 
       <!-- Headline -->
-      <g transform="translate(0, 100)">
-        <text x="0" y="0" font-size="50" font-weight="800" fill="#FFFFFF" letter-spacing="-1.1" textLength="600" lengthAdjust="spacingAndGlyphs">Every key in one </text>
-        <text x="0" y="58" font-size="50" font-weight="800" fill="url(#headlineGrad)" letter-spacing="-1.1">quiet vault</text>
+      <g transform="translate(0, 72)">
+        <text x="0" y="0" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5" textLength="560" lengthAdjust="spacingAndGlyphs">Every key in one </text>
+        <text x="0" y="62" font-size="56" font-weight="800" fill="url(#headlineGrad)" letter-spacing="-1.5">quiet vault</text>
       </g>
 
       <!-- Subtext -->
-      <text x="0" y="160" font-size="17" font-weight="400" fill="#8F98AA" line-height="1.55" max-width="540">
+      <text x="0" y="162" font-size="18" font-weight="400" fill="#CBD5E1" line-height="1.5" max-width="640">
         <tspan x="0" dy="0">Envelope encryption (AES-256-GCM). Per-project, per-environment.</tspan>
-        <tspan x="0" dy="25">Zero plaintext to client. Full audit trail.</tspan>
+        <tspan x="0" dy="26">Zero plaintext to client. Full audit trail.</tspan>
       </text>
 
-      <!-- Single CTA pill -->
+      <!-- Badges row -->
       <g transform="translate(0, 220)">
-        <rect x="0" y="0" width="200" height="46" rx="23" fill="url(#ctaGrad)" filter="url(#glow)"/>
-        <text x="100" y="30" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.2">View on GitHub ▸</text>
+        <!-- AES-256-GCM (primary) -->
+        <g>
+          <use href="#badgePill" fill="rgba(67,116,224,0.10)" stroke="rgba(67,116,224,0.45)" stroke-width="1"/>
+          <circle cx="14" cy="16" r="3" fill="#8CB5F8"/>
+          <text x="30" y="22" font-size="12" font-weight="600" fill="#8CB5F8" letter-spacing="0.2">AES-256-GCM</text>
+        </g>
+        <!-- Envelope Encryption -->
+        <g transform="translate(150, 0)">
+          <use href="#badgePill" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <circle cx="14" cy="16" r="3" fill="#CBD5E1"/>
+          <text x="30" y="22" font-size="12" font-weight="600" fill="#CBD5E1" letter-spacing="0.2">Envelope Encryption</text>
+        </g>
+        <!-- TOTP 2FA -->
+        <g transform="translate(310, 0)">
+          <use href="#badgePill" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <circle cx="14" cy="16" r="3" fill="#CBD5E1"/>
+          <text x="30" y="22" font-size="12" font-weight="600" fill="#CBD5E1" letter-spacing="0.2">TOTP 2FA</text>
+        </g>
+        <!-- Audit Trail -->
+        <g transform="translate(420, 0)">
+          <use href="#badgePill" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <circle cx="14" cy="16" r="3" fill="#CBD5E1"/>
+          <text x="30" y="22" font-size="12" font-weight="600" fill="#CBD5E1" letter-spacing="0.2">Audit Trail</text>
+        </g>
+        <!-- Next.js 15 -->
+        <g transform="translate(530, 0)">
+          <use href="#badgePill" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <circle cx="14" cy="16" r="3" fill="#CBD5E1"/>
+          <text x="30" y="22" font-size="12" font-weight="600" fill="#CBD5E1" letter-spacing="0.2">Next.js 15</text>
+        </g>
       </g>
     </g>
 
-    <!-- Right: Minimal stats -->
-    <g transform="translate(1080, 130)">
-      <line x1="0" y1="0" x2="340" y2="0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-      <g transform="translate(0, 22)">
+    <!-- Right: CTA + Stats -->
+    <g transform="translate(1100, 110)">
+      
+      <!-- CTA Primary -->
+      <g>
+        <rect x="0" y="0" width="280" height="48" rx="12" fill="url(#ctaGrad)" filter="url(#glow)"/>
+        <text x="140" y="31" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.2">View on GitHub ▸</text>
+      </g>
+
+      <!-- CTA Secondary -->
+      <g transform="translate(0, 60)">
+        <rect x="0" y="0" width="280" height="48" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+        <text x="140" y="31" font-size="15" font-weight="700" fill="#E2E8F0" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.2">Get Started ▸</text>
+      </g>
+
+      <!-- Divider -->
+      <g transform="translate(0, 122)">
+        <line x1="0" y1="0" x2="280" y2="0" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      </g>
+
+      <!-- Stats -->
+      <g transform="translate(0, 134)">
         <g transform="translate(0, 0)">
-          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="700" fill="#FFFFFF">0</text>
-          <text x="0" y="20" font-size="10" font-weight="600" fill="#64748B" letter-spacing="0.4">PLAINTEXT LEAKS</text>
+          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="700" fill="#FFFFFF">0</text>
+          <text x="0" y="24" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.5" textLength="60" lengthAdjust="spacingAndGlyphs">Plaintext Leaks</text>
         </g>
-        <g transform="translate(110, 0)">
-          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="700" fill="#FFFFFF">∞</text>
-          <text x="0" y="20" font-size="10" font-weight="600" fill="#64748B" letter-spacing="0.4">ROTATIONS</text>
+        <g transform="translate(95, 0)">
+          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="700" fill="#FFFFFF">∞</text>
+          <text x="0" y="24" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.5" textLength="60" lengthAdjust="spacingAndGlyphs">Rotations</text>
         </g>
-        <g transform="translate(220, 0)">
-          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="700" fill="#FFFFFF">100%</text>
-          <text x="0" y="20" font-size="10" font-weight="600" fill="#64748B" letter-spacing="0.4">AUDITED</text>
+        <g transform="translate(190, 0)">
+          <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="700" fill="#FFFFFF">100%</text>
+          <text x="0" y="24" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.5" textLength="60" lengthAdjust="spacingAndGlyphs">Audited</text>
         </g>
       </g>
     </g>
+
+    <!-- Bottom hint -->
+    <text x="750" y="480" font-size="11" font-weight="600" fill="#4374E0" text-anchor="middle" letter-spacing="0.6">clean · informative · refined</text>
   </g>
 </svg>
