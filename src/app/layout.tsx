@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { VaultBackdrop } from '@/components/vault-backdrop';
 import AppShell from '@/components/app-shell';
-import CommandPalette from '@/components/command-palette';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -52,7 +51,6 @@ export default function RootLayout({
         <AppShell>
           {children}
         </AppShell>
-        <CommandPalette />
         <script
           dangerouslySetInnerHTML={{
             __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js')); }`,

@@ -109,10 +109,10 @@ export function GlobalNavbar() {
   return (
     <div className="fixed inset-x-0 top-0 z-50">
       {/* Top Navbar */}
-      <header className="fixed inset-x-0 top-0 left-0 z-50 flex h-16 items-center justify-between px-4 border-b border-white/10 bg-black/30 backdrop-filter blur-lg transition-colors duraction-300">
+      <header className="fixed inset-x-0 top-0 left-0 z-50 flex h-16 items-center justify-between px-4 border-b border-white/10 bg-[#05070B]/85 backdrop-blur-xl transition-colors duration-300">
         <div className="flex items-center gap-3">
           {/* Hamburger Menu (mobile only) */}
-          {pathname.startsWith('/dashboard') || pathname.startsWith('/account') || pathname === '/'}
+          
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
@@ -188,7 +188,7 @@ export function GlobalNavbar() {
 
       {mobileMenuOpen && (
         <div
-          className="fixed inset-y-0 right-0 w-80 max-w-sm z-50 bg-black/80 backdrop-blur-xl transform translate-x-full transition-transform duration-300 ease-out overflow-y-auto"
+          className="fixed inset-y-0 right-0 w-80 max-w-sm z-50 bg-black/80 backdrop-blur-xl translate-x-0 transition-transform duration-300 ease-out overflow-y-auto"
           role="dialog" aria-modal={true}
           aria-label="Menu drawer"
         >
@@ -204,7 +204,7 @@ export function GlobalNavbar() {
 
           <nav className="p-4 space-y-2">
             {/* Section headers & items */}
-            {navItems.map((item, index) => (
+            {filteredNavItems.map((item, index) => (
               <Link
                 key={index}
                 href={item.href.replace('${projectId}', currentProjectId || '')}
@@ -257,7 +257,7 @@ export function GlobalNavbar() {
 
       {searchOpen && pathname.startsWith('/dashboard') && (
         <div
-          className="fixed inset-0 right-0 w-full max-w-sm z-50 bg-black/80 backdrop-blur-xl transform translate-x-full transition-transform duration-300 ease-out overflow-y-auto"
+          className="fixed inset-0 right-0 w-full max-w-sm z-50 bg-black/80 backdrop-blur-xl translate-x-0 transition-transform duration-300 ease-out overflow-y-auto"
         >
           <CommandPalette />
         </div>
