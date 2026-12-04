@@ -634,8 +634,7 @@ export function VaultWorkspace({
               </div>
             )}
           </div>
-        ) : (
-          <div className="pt-8 text-center">
+        ) : (<div className="pt-8 text-center">
             <p className="text-sm text-slate-400">
               Create a project to begin
             </p>
